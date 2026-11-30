@@ -9,6 +9,8 @@ Es un sitio estático, sin dependencias ni paso de compilación: se edita `index
 | `index.html` | La página completa (estilos incluidos). Fuente: Archivo, de Google Fonts. |
 | `favicon.svg` | Ícono de la pestaña (isotipo). |
 | `img/logo-horizontal.svg`, `img/logo-vertical.svg`, `img/isotipo.svg` | Logos oficiales con fondo transparente, recortados al dibujo. Originales en `Documents\arvox-labs\logos\SVGs`. |
+| `marca/index.html` | Manual de marca (logo, versiones, colores, tipografía, elementos, tono, archivos). Se ve en `arvoxlabs.com.ar/marca`; no aparece en Google (`noindex`). |
+| `img/*-negativo.svg` | Logos en negativo (niebla y gris claro, para fondos oscuros). |
 | `img/og.png` | Imagen de 1200 × 630 que muestran WhatsApp y las redes al compartir el link. |
 
 Colores del logo: carbón `#363636`, «LABS» `#616161`, fondo `#F2F2F2` (negativo: `#F2F2F2` y `#A7A7A7` sobre `#363636`). Cada producto conserva su color: Arvox Turnos `#2A40C9`.

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual de marca · Arvox Labs</title>
+<meta name="description" content="Manual de marca de Arvox Labs: logo, versiones, colores, tipografía, elementos y tono.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+/* Same system as the site (index.html): monochrome like the logo. */
+:root {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --ink: #363636;
+  --ink-strong: #1f1f1f;
+  --muted: #616161;
+  --line: #dcdcdc;
+  --font: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+h1, h2, h3 { margin: 0; color: var(--ink-strong); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: var(--ink-strong); }
+:focus-visible { outline: 3px solid var(--ink-strong); outline-offset: 3px; border-radius: 6px; }
+.mono { font-family: var(--mono); font-size: 0.88em; }
+.muted { color: var(--muted); }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink); }
+
+header.top { padding-top: env(safe-area-inset-top); }
+header.top .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+header.top img { height: 28px; width: auto; display: block; }
+header.top a.back { color: var(--muted); text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+
+.cover { padding-block: clamp(2.5rem, 8vw, 5rem) clamp(2rem, 6vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
+.cover h1 { font-size: clamp(2.6rem, 8.5vw, 4.8rem); font-weight: 800; }
+.cover .lede { font-size: clamp(1.1rem, 2.6vw, 1.3rem); color: var(--muted); max-width: 40rem; }
+.toc { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--surface); text-decoration: none; font-weight: 500; }
+.toc a:hover { background: var(--ink-strong); color: #ffffff; }
+
+section { padding-block: clamp(2.5rem, 7vw, 4.5rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.head { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.75rem; max-width: 44rem; }
+.head .num { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.head p { color: var(--muted); font-size: 1.08rem; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* Logo stages */
+.stage { border-radius: 16px; min-height: 11rem; display: grid; place-items: center; padding: 2rem; }
+.stage.light { background: #f2f2f2; border: 1px solid var(--line); }
+.stage.white { background: #ffffff; border: 1px solid var(--line); }
+.stage.dark { background: #363636; }
+.stage img { max-width: 100%; height: auto; display: block; }
+.stage .h { width: min(100%, 300px); }
+.stage .v { width: min(100%, 260px); }
+.stage .i { width: 96px; }
+.caption { font-size: 0.9rem; color: var(--muted); }
+.files { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.files a { font: 500 0.85rem var(--mono); padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; background: var(--bg); }
+.files a:hover { border-color: var(--ink-strong); }
+
+/* Clear space diagram */
+.clear { position: relative; display: inline-block; padding: 32px; border: 1.5px dashed #9a9a9a; border-radius: 6px; background: repeating-linear-gradient(45deg, rgb(0 0 0 / 3%) 0 6px, transparent 6px 12px); }
+.clear img { display: block; width: min(60vw, 300px); background: #f2f2f2; }
+.clear .tag { position: absolute; font: 600 0.75rem var(--mono); color: var(--muted); }
+.clear .t { top: 8px; left: 50%; transform: translateX(-50%); }
+.clear .l { left: 6px; top: 50%; transform: translateY(-50%); }
+.sizes { display: flex; flex-wrap: wrap; gap: 2rem; align-items: end; }
+.sizes figure { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+
+/* Misuse */
+.donts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.dont { background: var(--surface); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.dont .box { height: 8rem; display: grid; place-items: center; padding: 1rem; position: relative; overflow: hidden; }
+.dont .box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), #b3261e calc(50% - 1.5px), #b3261e calc(50% + 1.5px), transparent calc(50% + 1.5px)); opacity: 0.85; }
+.dont img { width: 170px; height: auto; }
+.dont p { padding: 0.75rem 1rem 1rem; font-size: 0.92rem; }
+
+/* Colors */
+.swatches { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.swatch { background: var(--surface); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.chip { height: 7rem; display: flex; align-items: flex-end; justify-content: space-between; padding: 0.75rem 1rem; font-weight: 700; font-size: 0.85rem; }
+.swatch .body { padding: 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.swatch .body b { font-size: 1.05rem; color: var(--ink-strong); }
+.codes { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.75rem; font: 0.85rem var(--mono); margin-top: 0.35rem; }
+.codes dt { color: var(--muted); }
+.codes dd { margin: 0; }
+.copy { font: 600 0.85rem var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.45rem; cursor: pointer; color: var(--ink-strong); min-height: 30px; }
+.copy:hover { border-color: var(--ink-strong); }
+.pair { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.pair div { flex: 1 1 260px; border-radius: 16px; padding: 1.25rem; }
+
+/* Type */
+.specimen .big { font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink-strong); }
+.alpha { font-size: 1.1rem; overflow-wrap: anywhere; }
+.weights { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 1.25rem; color: var(--ink-strong); }
+.scale { display: flex; flex-direction: column; gap: 0.6rem; }
+.scale div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; }
+.scale span:first-child { font: 0.8rem var(--mono); color: var(--muted); }
+@media (max-width: 560px) { .scale div { grid-template-columns: 1fr; gap: 0.25rem; } }
+
+/* Elements */
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.4rem; border-radius: 999px; font-weight: 700; border: 1.5px solid #1f1f1f; }
+.btn-dark { background: #1f1f1f; color: #ffffff; }
+.btn-light { color: #1f1f1f; }
+.mini-card { border-radius: 22px; padding: 1.25rem; color: #ffffff; display: flex; flex-direction: column; gap: 0.4rem; flex: 1 1 200px; }
+.mini-card b { font-size: 1.4rem; letter-spacing: -0.03em; font-weight: 800; }
+
+/* Voice */
+.say { font-weight: 600; color: var(--ink-strong); }
+.say::before { content: "Sí · "; color: #1d7a46; font-weight: 700; }
+.notsay { color: var(--muted); }
+.notsay::before { content: "No · "; color: #b3261e; font-weight: 700; }
+
+footer { padding-block: 2rem calc(2rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #1f1f1f; color: #ffffff; padding: 0.55rem 1rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="container">
+    <a href="../"><img src="../img/logo-horizontal.svg" alt="Arvox Labs" width="167" height="28"></a>
+    <a class="back" href="../">‹ Volver al sitio</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="cover">
+    <span class="eyebrow">Manual de marca · versión 1.0 · 30/11/2026</span>
+    <h1>Manual de marca de Arvox Labs</h1>
+    <p class="lede">Cómo usar el logo, los colores, la tipografía y el tono de Arvox Labs, para que la marca se vea igual en la web, en las apps, en redes y en papel.</p>
+    <nav aria-label="Secciones">
+      <ul class="toc">
+        <li><a href="#marca">La marca</a></li>
+        <li><a href="#logo">Logo</a></li>
+        <li><a href="#espacio">Espacio y tamaño</a></li>
+        <li><a href="#no">Usos incorrectos</a></li>
+        <li><a href="#colores">Colores</a></li>
+        <li><a href="#tipografia">Tipografía</a></li>
+        <li><a href="#elementos">Elementos</a></li>
+        <li><a href="#tono">Tono</a></li>
+        <li><a href="#archivos">Archivos</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- 1 -->
+  <section id="marca">
+    <div class="head">
+      <span class="num">01</span>
+      <h2>La marca</h2>
+      <p>Arvox Labs es una empresa de software de Tucumán. Hace aplicaciones simples, pensadas para el celular, para negocios que hoy se organizan por WhatsApp.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Arvox Labs</h3>
+        <p>La empresa. Firma los productos, la web y la comunicación.</p>
+        <p class="caption">Se escribe «Arvox Labs»; en el logo, «LABS» va en mayúsculas.</p>
+      </div>
+      <div class="card">
+        <h3>Arvox Turnos</h3>
+        <p>Turnos online para profesionales y consultorios.</p>
+        <p class="caption">turnos.arvoxlabs.com.ar</p>
+      </div>
+      <div class="card">
+        <h3>Arvox Gym</h3>
+        <p>Gestión de gimnasios: reservas, planes, caja y entrenamiento.</p>
+        <p class="caption">Cada producto tiene su color propio (ver Colores).</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h3>Cómo se nombran los productos</h3>
+      <ul>
+        <li>«Arvox» más una palabra que diga qué hace: Arvox Turnos, Arvox Gym.</li>
+        <li>Mayúscula inicial en las dos palabras, separadas por un espacio. Nunca «ArvoxTurnos», «ARVOX GYM» ni «Arvox» solo para un producto.</li>
+        <li>Arvox se pronuncia como se escribe: «ár-vox».</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="logo">
+    <div class="head">
+      <span class="num">02</span>
+      <h2>Logo</h2>
+      <p>El isotipo son dos cuadrados redondeados que se cruzan; donde se superponen, el espacio queda vacío. Junto al nombre forma el imagotipo, en dos disposiciones.</p>
+    </div>
+    <div class="grid">
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="h" src="../img/logo-horizontal.svg" alt="Imagotipo horizontal"></div>
+        <h3>Imagotipo horizontal</h3>
+        <p class="caption">La versión principal. Encabezados, web, firmas de mail, documentos.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="v" src="../img/logo-vertical.svg" alt="Imagotipo vertical"></div>
+        <h3>Imagotipo vertical</h3>
+        <p class="caption">Cuando el espacio es más alto que ancho o hace falta el logo más compacto: perfiles, tarjetas, stickers.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="i" src="../img/isotipo.svg" alt="Isotipo"></div>
+        <h3>Isotipo</h3>
+        <p class="caption">Solo cuando la marca ya está presente o el espacio es muy chico: ícono de la web, foto de perfil, sellos.</p>
+      </figure>
+    </div>
+    <h3 style="margin:2rem 0 1rem">Positivo y negativo</h3>
+    <div class="grid">
+      <figure class="card" style="margin:0">
+        <div class="stage white"><img class="h" src="../img/logo-horizontal.svg" alt="Logo en positivo"></div>
+        <p class="caption"><b>Positivo</b>: carbón y gris sobre fondos claros (blanco, niebla).</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage dark"><img class="h" src="../img/logo-horizontal-negativo.svg" alt="Logo en negativo"></div>
+        <p class="caption"><b>Negativo</b>: niebla y gris claro sobre carbón u otros fondos oscuros.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="espacio">
+    <div class="head">
+      <span class="num">03</span>
+      <h2>Espacio y tamaño</h2>
+      <p>El logo necesita aire para leerse. Alrededor, nada de texto, bordes ni otros logos.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Área de resguardo</h3>
+        <div style="overflow-x:auto">
+          <div class="clear">
+            <span class="tag t">X</span><span class="tag l">X</span>
+            <img src="../img/logo-horizontal.svg" alt="Logo con su área de resguardo">
+          </div>
+        </div>
+        <p class="caption"><b>X</b> = la mitad de la altura del isotipo. Ese espacio queda libre en los cuatro lados.</p>
+      </div>
+      <div class="card">
+        <h3>Tamaño mínimo</h3>
+        <div class="sizes">
+          <figure><img src="../img/logo-horizontal.svg" alt="" style="width:120px;height:auto"><figcaption class="caption">Horizontal: 120 px · 30 mm</figcaption></figure>
+          <figure><img src="../img/logo-vertical.svg" alt="" style="width:100px;height:auto"><figcaption class="caption">Vertical: 100 px · 25 mm</figcaption></figure>
+          <figure><img src="../img/isotipo.svg" alt="" style="width:16px;height:auto"><figcaption class="caption">Isotipo: 16 px · 5 mm</figcaption></figure>
+        </div>
+        <p class="caption">Más chico, «LABS» deja de leerse: usar solo el isotipo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="no">
+    <div class="head">
+      <span class="num">04</span>
+      <h2>Usos incorrectos</h2>
+      <p>El logo se usa siempre a partir de los archivos originales, sin modificarlos.</p>
+    </div>
+    <div class="donts">
+      <div class="dont"><div class="box" style="background:#f2f2f2"><img src="../img/logo-horizontal.svg" alt="" style="transform:scaleX(1.45)"></div><p>No estirar ni comprimir.</p></div>
+      <div class="dont"><div class="box" style="background:#f2f2f2"><img src="../img/logo-horizontal.svg" alt="" style="transform:rotate(-12deg)"></div><p>No rotar ni inclinar.</p></div>
+      <div class="dont"><div class="box" style="background:#f2f2f2"><img src="../img/logo-horizontal.svg" alt="" style="filter:invert(27%) sepia(97%) saturate(3000%) hue-rotate(340deg)"></div><p>No cambiar los colores.</p></div>
+      <div class="dont"><div class="box" style="background:#f2f2f2"><img src="../img/logo-horizontal.svg" alt="" style="filter:drop-shadow(4px 6px 3px rgb(0 0 0 / 45%))"></div><p>No agregar sombras, contornos ni degradados.</p></div>
+      <div class="dont"><div class="box" style="background:#8d8d8d"><img src="../img/logo-horizontal.svg" alt=""></div><p>No usarlo sobre fondos con poco contraste.</p></div>
+      <div class="dont"><div class="box" style="background:repeating-linear-gradient(60deg,#c9c9c9 0 14px,#5a5a5a 14px 28px)"><img src="../img/logo-horizontal-negativo.svg" alt=""></div><p>No usarlo sobre fotos o fondos recargados sin una franja lisa.</p></div>
+      <div class="dont"><div class="box" style="background:#f2f2f2"><span style="font:800 2rem var(--font);letter-spacing:-0.03em;color:#363636">Arvox <span style="font-weight:400;color:#616161">Labs</span></span></div><p>No reescribir el nombre con otra letra: usar siempre el archivo.</p></div>
+      <div class="dont"><div class="box" style="background:#f2f2f2"><span style="display:flex;align-items:center;gap:.6rem"><img src="../img/logo-horizontal.svg" alt="" style="width:120px;clip-path:inset(0 0 0 18%)"><img src="../img/isotipo.svg" alt="" style="width:26px"></span></div><p>No cambiar de lugar ni separar sus partes.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="colores">
+    <div class="head">
+      <span class="num">05</span>
+      <h2>Colores</h2>
+      <p>Arvox Labs es monocromática: un carbón y grises neutros. El color lo ponen los productos, cada uno con el suyo. Tocá un código para copiarlo. Los valores CMYK son una conversión aproximada: para imprimir, confirmarlos con la imprenta.</p>
+    </div>
+    <h3 style="margin-bottom:1rem">Arvox Labs</h3>
+    <div class="swatches" id="brand-colors"></div>
+    <div class="pair">
+      <div style="background:#f2f2f2;border:1px solid var(--line)"><b style="color:#363636">Positivo.</b> <span style="color:#616161">Carbón sobre niebla: contraste 10,8. Gris «LABS» sobre niebla: 5,5.</span></div>
+      <div style="background:#363636;color:#f2f2f2"><b>Negativo.</b> <span style="color:#a7a7a7">Niebla sobre carbón: contraste 10,8. Gris claro sobre carbón: 5,0.</span></div>
+    </div>
+    <h3 style="margin:2.25rem 0 1rem">Colores de los productos</h3>
+    <div class="swatches" id="product-colors"></div>
+    <p class="caption" style="margin-top:1rem">Arvox Turnos tiene su propio manual de marca (provisorio), con el resto de su paleta.</p>
+  </section>
+
+  <!-- 6 -->
+  <section id="tipografia">
+    <div class="head">
+      <span class="num">06</span>
+      <h2>Tipografía</h2>
+      <p>El nombre del logo es un dibujo: no se escribe con ninguna fuente. Para todo lo demás, una sola familia.</p>
+    </div>
+    <div class="grid">
+      <div class="card specimen">
+        <span class="eyebrow">Archivo · Google Fonts · licencia libre (SIL OFL)</span>
+        <span class="big">Aa</span>
+        <span class="alpha">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789 ¿?¡! $ % · ,</span>
+        <div class="weights">
+          <span style="font-weight:400">Regular 400</span>
+          <span style="font-weight:500">Medium 500</span>
+          <span style="font-weight:700">Bold 700</span>
+          <span style="font-weight:800">ExtraBold 800</span>
+        </div>
+        <a href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener">fonts.google.com/specimen/Archivo</a>
+        <p class="caption">Respaldo si no carga: Segoe UI, system-ui, sans-serif.</p>
+      </div>
+      <div class="card">
+        <h3>Cómo se usa</h3>
+        <div class="scale">
+          <div><span>Título · 800 · −3 %</span><span style="font-weight:800;font-size:2rem;letter-spacing:-0.03em;line-height:1.05;color:#1f1f1f">Software simple</span></div>
+          <div><span>Subtítulo · 700 · −2 %</span><span style="font-weight:700;font-size:1.3rem;letter-spacing:-0.02em;color:#1f1f1f">El gimnasio entero, en una sola app</span></div>
+          <div><span>Texto · 400</span><span>Hacemos aplicaciones que se usan desde el celular.</span></div>
+          <div><span>Etiqueta · 500 · +4 %</span><span style="font-weight:500;font-size:0.82rem;letter-spacing:0.04em;text-transform:uppercase;color:#616161">Software desde Tucumán</span></div>
+          <div><span>Botón · 700</span><span style="font-weight:700">Escribinos por WhatsApp</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="elementos">
+    <div class="head">
+      <span class="num">07</span>
+      <h2>Elementos</h2>
+      <p>Las piezas de la web, para repetirlas igual en presentaciones, redes y nuevas páginas.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Botones</h3>
+        <div class="row"><span class="btn btn-dark">Ver productos</span><span class="btn btn-light">Hablemos</span></div>
+        <p class="caption">Forma de píldora, 52 px de alto, Archivo 700. Uno oscuro principal y uno de contorno.</p>
+      </div>
+      <div class="card">
+        <h3>Etiqueta con punto</h3>
+        <span class="eyebrow">Software desde Tucumán</span>
+        <p class="caption">Encima de los títulos: un punto carbón y el texto en mayúsculas, gris, con espaciado.</p>
+      </div>
+      <div class="card">
+        <h3>Tarjetas de producto</h3>
+        <div class="row">
+          <div class="mini-card" style="background:#2a40c9"><b>Arvox Turnos</b><span>Turnos online</span></div>
+          <div class="mini-card" style="background:#111111"><b>Arvox Gym</b><span>Gestión de gimnasios</span></div>
+        </div>
+        <p class="caption">El color del producto de fondo, texto blanco, esquinas de 22 px.</p>
+      </div>
+      <div class="card">
+        <h3>Formas</h3>
+        <p>Esquinas redondeadas y generosas, como el isotipo: 22 px en tarjetas, 16 px en recuadros chicos, píldora en botones. Sin sombras: la separación la dan el color de fondo y el espacio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="tono">
+    <div class="head">
+      <span class="num">08</span>
+      <h2>Tono</h2>
+      <p>Hablamos como alguien de Tucumán que sabe del tema y te lo explica sin vueltas.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Reglas</h3>
+        <ul>
+          <li>Voseo: «escribinos», «tus clientes», «probá».</li>
+          <li>Frases cortas, palabras de todos los días.</li>
+          <li>Hablar de lo que el negocio gana (tiempo, orden), no de la tecnología.</li>
+          <li>Cercanos, pero en serio: nada de chistes ni exageraciones.</li>
+          <li>Prometer solo lo que el producto hace hoy.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Así sí, así no</h3>
+        <p class="say">Tus clientes reservan solos; vos confirmás con un toque.</p>
+        <p class="notsay">Plataforma integral de gestión de agendas con IA.</p>
+        <p class="say">Te respondemos nosotros, no un bot.</p>
+        <p class="notsay">Contamos con un equipo de soporte de excelencia.</p>
+        <p class="say">Funciona desde el navegador y se instala como una app.</p>
+        <p class="notsay">Solución PWA multiplataforma de última generación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="archivos">
+    <div class="head">
+      <span class="num">09</span>
+      <h2>Archivos</h2>
+      <p>Logos en SVG con fondo transparente, recortados al dibujo. Se pueden agrandar sin perder calidad.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Positivo</h3>
+        <div class="files">
+          <a href="../img/logo-horizontal.svg" download>logo-horizontal.svg</a>
+          <a href="../img/logo-vertical.svg" download>logo-vertical.svg</a>
+          <a href="../img/isotipo.svg" download>isotipo.svg</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Negativo</h3>
+        <div class="files">
+          <a href="../img/logo-horizontal-negativo.svg" download>logo-horizontal-negativo.svg</a>
+          <a href="../img/logo-vertical-negativo.svg" download>logo-vertical-negativo.svg</a>
+          <a href="../img/isotipo-negativo.svg" download>isotipo-negativo.svg</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Para compartir</h3>
+        <div class="files"><a href="../img/og.png" download>og.png (1200 × 630)</a></div>
+        <p class="caption">La imagen que muestran WhatsApp y las redes al compartir arvoxlabs.com.ar.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>Arvox Labs · San Miguel de Tucumán · arvoxlabs@gmail.com</span>
+    <span>Manual de marca v1.0 · 30/11/2026</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const BRAND = [
+  ['Carbón', '#363636', 'El color de la marca: isotipo, «Arvox» y fondos oscuros.', '#F2F2F2'],
+  ['Gris LABS', '#616161', '«LABS» en el logo y textos secundarios.', '#FFFFFF'],
+  ['Niebla', '#F2F2F2', 'Fondo principal. En negativo, el isotipo y «Arvox».', '#363636'],
+  ['Gris claro', '#A7A7A7', '«LABS» en el logo negativo.', '#363636'],
+  ['Tinta', '#1F1F1F', 'Títulos y botones principales en la web.', '#FFFFFF'],
+  ['Blanco', '#FFFFFF', 'Tarjetas sobre la niebla y textos sobre color.', '#363636'],
+]
+const PRODUCTS = [
+  ['Azul Arvox Turnos', '#2A40C9', 'Color de Arvox Turnos. Texto blanco encima (contraste 7,8).', '#FFFFFF'],
+  ['Negro Arvox Gym', '#111111', 'Color de Arvox Gym. Texto blanco encima (contraste 18,9).', '#FFFFFF'],
+]
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+function cmyk(h) {
+  const [r, g, b] = rgb(h).map((v) => v / 255)
+  const k = 1 - Math.max(r, g, b)
+  if (k === 1) return '0 · 0 · 0 · 100'
+  return [r, g, b].map((v) => Math.round(((1 - v - k) / (1 - k)) * 100)).concat(Math.round(k * 100)).join(' · ')
+}
+let timer
+function copy(text) {
+  const toast = document.getElementById('toast')
+  const show = (m) => { toast.textContent = m; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => (toast.hidden = true), 1600) }
+  navigator.clipboard?.writeText(text).then(() => show('Copiado: ' + text), () => show(text))
+}
+function render(id, list) {
+  const box = document.getElementById(id)
+  for (const [name, hex, use, on] of list) {
+    const el = document.createElement('div'); el.className = 'swatch'
+    el.innerHTML = `<div class="chip" style="background:${hex};color:${on};${hex === '#FFFFFF' || hex === '#F2F2F2' ? 'border-bottom:1px solid #dcdcdc' : ''}"><span>Aa</span></div>
+      <div class="body"><b>${name}</b><span class="caption">${use}</span>
+      <dl class="codes"><dt>HEX</dt><dd><button class="copy" type="button" aria-label="Copiar ${hex}">${hex}</button></dd>
+      <dt>RGB</dt><dd>${rgb(hex).join(', ')}</dd><dt>CMYK</dt><dd>${cmyk(hex)}</dd></dl></div>`
+    el.querySelector('.copy').addEventListener('click', () => copy(hex))
+    box.appendChild(el)
+  }
+}
+render('brand-colors', BRAND)
+render('product-colors', PRODUCTS)
+</script>
+</body>
+</html>
