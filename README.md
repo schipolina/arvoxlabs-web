@@ -1,0 +1,22 @@
+# arvoxlabs.com.ar
+
+Página de presentación de **Arvox Labs** (Tucumán): Arvox Turnos y Arvox Gym.
+
+Es un sitio estático, sin dependencias ni paso de compilación: se edita `index.html` y se publica. Se sirve con Cloudflare Pages en `arvoxlabs.com.ar`; cada push a `main` se publica solo.
+
+| Archivo | Qué es |
+| --- | --- |
+| `index.html` | La página completa (estilos incluidos). Fuente: Archivo, de Google Fonts. |
+| `favicon.svg` | Ícono de la pestaña (isotipo). |
+| `img/logo-horizontal.svg`, `img/logo-vertical.svg`, `img/isotipo.svg` | Logos oficiales con fondo transparente, recortados al dibujo. Originales en `Documents\arvox-labs\logos\SVGs`. |
+| `img/og.png` | Imagen de 1200 × 630 que muestran WhatsApp y las redes al compartir el link. |
+
+Colores del logo: carbón `#363636`, «LABS» `#616161`, fondo `#F2F2F2` (negativo: `#F2F2F2` y `#A7A7A7` sobre `#363636`). Cada producto conserva su color: Arvox Turnos `#2A40C9`.
+
+## Ver la página en la computadora
+
+Abrir `index.html` con doble clic en el navegador.
+
+## Probar la vista previa de WhatsApp
+
+Después de publicar, pegar `https://arvoxlabs.com.ar` en el depurador de Facebook (developers.facebook.com/tools/debug) y tocar «Volver a extraer»: WhatsApp usa la misma información.

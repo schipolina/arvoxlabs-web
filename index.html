@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arvox Labs · Software para negocios, desde Tucumán</title>
+<meta name="description" content="Arvox Labs hace software simple para negocios: Arvox Turnos para profesionales y Arvox Gym para gimnasios. Desde Tucumán, con atención personal.">
+<meta property="og:title" content="Arvox Labs">
+<meta property="og:description" content="Software simple para negocios, desde Tucumán. Arvox Turnos y Arvox Gym.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arvoxlabs.com.ar/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Arvox Labs">
+<meta property="og:image" content="https://arvoxlabs.com.ar/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arvox Labs: software simple para el día a día de tu negocio. Arvox Turnos y Arvox Gym, desde Tucumán.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arvoxlabs.com.ar/">
+<meta name="theme-color" content="#f2f2f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+/* Arvox Labs: monochrome like the logo (charcoal on light grey); each product keeps its own color. */
+:root {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --ink: #363636;      /* the logo's charcoal */
+  --ink-strong: #1f1f1f;
+  --muted: #616161;    /* the logo's "LABS" grey */
+  --line: #dcdcdc;
+  --turnos: #2a40c9;   /* Arvox Turnos' blue */
+  --turnos-tint: #e5e9ff;
+  --gym: #111111;
+  --font: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font);
+}
+.container {
+  width: 100%; max-width: 1080px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right));
+}
+h1, h2, h3 { margin: 0; color: var(--ink-strong); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink-strong); outline-offset: 3px; border-radius: 6px; }
+
+/* Logo */
+/* Official logo files (img/), cropped to their drawing */
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand img { display: block; height: 30px; width: auto; }
+
+/* Header */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
+header.top .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; padding-top: env(safe-area-inset-top); }
+nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border-radius: 999px; text-decoration: none; font-weight: 500; color: var(--muted); }
+nav a:hover { color: var(--ink-strong); background: var(--surface); }
+nav a.cta { background: var(--ink-strong); color: #ffffff; }
+nav a.cta:hover { background: #000000; color: #ffffff; }
+@media (max-width: 720px) { nav li:not(:last-child) { display: none; } }
+
+/* Hero */
+.hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3rem, 8vw, 5.5rem); display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink); }
+.hero h1 { font-size: clamp(2.6rem, 8.5vw, 5rem); font-weight: 800; margin-top: 1rem; }
+.hero .lede { margin-top: 1.25rem; font-size: clamp(1.1rem, 2.6vw, 1.3rem); color: var(--muted); max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 52px; padding: 0 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--ink-strong); }
+.btn-dark { background: var(--ink-strong); color: #ffffff; }
+.btn-dark:hover { background: #000000; }
+.btn-light { color: var(--ink-strong); }
+.btn-light:hover { background: var(--surface); }
+.hero-mark { justify-self: center; width: min(100%, 360px); aspect-ratio: 1; }
+.hero-mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-mark { order: -1; width: 120px; justify-self: start; }
+}
+
+/* Sections */
+section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
+.section-head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; max-width: 40rem; }
+.section-head h2 { font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 800; }
+.section-head p { color: var(--muted); font-size: 1.1rem; }
+
+/* Products */
+.products { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.product { border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.product .tag { align-self: flex-start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; }
+.product h3 { font-size: clamp(1.7rem, 4.5vw, 2.2rem); font-weight: 800; }
+.product ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.product li { display: flex; gap: 0.6rem; }
+.product li::before { content: ""; flex-shrink: 0; width: 0.45rem; height: 0.45rem; margin-top: 0.6rem; border-radius: 50%; background: currentColor; opacity: 0.55; }
+.product .more { margin-top: auto; padding-top: 0.5rem; }
+.turnos { background: var(--turnos); color: #ffffff; }
+.turnos h3 { color: #ffffff; }
+.turnos .tag { background: rgb(255 255 255 / 16%); color: #ffffff; }
+.turnos .btn { background: #ffffff; color: var(--turnos); border-color: #ffffff; }
+.turnos .btn:hover { background: var(--turnos-tint); }
+.turnos .dot-logo { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 800; letter-spacing: -0.02em; }
+.turnos .dot-logo::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; background: #ffffff; }
+.gym { background: var(--gym); color: #e9e9e9; }
+.gym h3 { color: #ffffff; }
+.gym .tag { background: rgb(255 255 255 / 12%); color: #ffffff; }
+.gym .btn { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 55%); }
+.gym .btn:hover { border-color: #ffffff; }
+.product p.desc { font-size: 1.1rem; opacity: 0.92; }
+.product .kind { font-weight: 400; font-size: 0.6em; letter-spacing: 0; opacity: 0.75; white-space: nowrap; }
+.product .headline { font-size: clamp(1.25rem, 3.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #ffffff; }
+.product li b { font-weight: 700; color: #ffffff; }
+
+/* How we work */
+.how { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.how div { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.how h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.how p { color: var(--muted); }
+
+/* About */
+.about { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.about p { font-size: 1.15rem; }
+.about p + p { margin-top: 1rem; }
+.about .muted { color: var(--muted); }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+/* Contact */
+.contact { background: var(--ink-strong); color: #e9e9e9; border-radius: calc(var(--radius) + 6px); padding: clamp(2rem, 6vw, 3.5rem); display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; }
+.contact h2 { color: #ffffff; font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 800; }
+.contact p { color: #bdbdbd; margin-top: 0.75rem; font-size: 1.1rem; }
+.contact .ways { display: flex; flex-direction: column; gap: 0.75rem; }
+.contact .btn { width: 100%; }
+.contact .btn-wa { background: #ffffff; color: var(--ink-strong); border-color: #ffffff; }
+.contact .btn-wa:hover { background: #e9e9e9; }
+.contact .btn-mail { color: #ffffff; border-color: rgb(255 255 255 / 45%); }
+.contact .btn-mail:hover { border-color: #ffffff; }
+.contact .raw { text-align: center; font-size: 0.9rem; color: #9a9a9a; user-select: all; }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+
+footer { padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom)); }
+footer .container { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; color: var(--muted); font-size: 0.92rem; }
+footer .brand img { height: 24px; }
+footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+footer a { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="container">
+    <a class="brand" href="#inicio">
+      <img src="img/logo-horizontal.svg" alt="Arvox Labs" width="179" height="30">
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a class="cta" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="container hero">
+    <div>
+      <span class="eyebrow">Software desde Tucumán</span>
+      <h1>Software simple para el día a día de tu negocio.</h1>
+      <p class="lede">Hacemos aplicaciones que se usan desde el celular, sin vueltas: para que dejes de coordinar todo por WhatsApp y tengas tus turnos, tus clientes y tus clases en orden. Y cuando necesitás algo, nos escribís a nosotros.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#productos">Ver productos</a>
+        <a class="btn btn-light" href="#contacto">Hablemos</a>
+      </div>
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <img src="img/isotipo.svg" alt="" width="718" height="671">
+    </div>
+  </div>
+
+  <section id="productos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Productos</span>
+        <h2>Dos productos, un mismo cuidado.</h2>
+        <p>Cada uno nació de un problema real de un negocio de Tucumán, y se sigue construyendo junto a quienes lo usan.</p>
+      </div>
+      <div class="products">
+        <article class="product turnos">
+          <span class="tag">En prueba piloto</span>
+          <h3><span class="dot-logo">Arvox Turnos</span> <span class="kind">· Turnos online</span></h3>
+          <p class="headline">Tus clientes reservan solos; vos confirmás con un toque</p>
+          <p class="desc">Para profesionales y consultorios que hoy coordinan todos sus turnos por WhatsApp.</p>
+          <ul>
+            <li><span><b>Tu página de turnos.</b> Con tu logo y tus colores. El cliente elige servicio, día y hora sin registrarse.</span></li>
+            <li><span><b>Mensajes listos.</b> Confirmaciones, recordatorios y avisos salen armados por WhatsApp, desde tu número.</span></li>
+            <li><span><b>Cambios sin llamadas.</b> Cada cliente tiene su link para cambiar o cancelar dentro del plazo que elijas.</span></li>
+            <li><span><b>Seña por transferencia.</b> El cliente ve tus datos para transferir; si no paga a tiempo, el turno se libera solo.</span></li>
+            <li><span><b>Google Calendar.</b> Cada turno aparece en tu calendario y se actualiza si cambia.</span></li>
+            <li><span><b>Sin descargas.</b> Funciona desde el navegador y se instala en la pantalla de inicio como una app.</span></li>
+          </ul>
+          <div class="more"><a class="btn" href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener">Conocer Arvox Turnos</a></div>
+        </article>
+        <article class="product gym">
+          <span class="tag">En uso en BMC Centro de Entrenamiento, Tucumán</span>
+          <h3>Arvox Gym <span class="kind">· Gestión de gimnasios</span></h3>
+          <p class="headline">El gimnasio entero, en una sola app</p>
+          <p class="desc">Reservas, planes, caja y entrenamiento: todo en un mismo lugar para el gimnasio, sus entrenadores y sus alumnos.</p>
+          <ul>
+            <li><span><b>Reservas por turno.</b> Cada alumno reserva su lugar desde el celular, con cupos por horario y cancelación con devolución.</span></li>
+            <li><span><b>Planes y clases.</b> Cada reserva descuenta una clase del plan del alumno, con vencimientos automáticos y aviso cuando quedan pocas.</span></li>
+            <li><span><b>Caja diaria.</b> Cobros, gastos y cierre de caja con el efectivo y las transferencias, más un resumen del mes.</span></li>
+            <li><span><b>Planificaciones.</b> Los entrenadores arman las rutinas y cada alumno las ve en el celular y marca las clases que completó.</span></li>
+            <li><span><b>Constancia que se ve.</b> Rachas semanales y ranking mensual para que los alumnos quieran volver.</span></li>
+            <li><span><b>Sin descargas.</b> Funciona desde el navegador y se instala en la pantalla de inicio como una app.</span></li>
+          </ul>
+          <div class="more"><a class="btn" href="#contacto">Quiero saber más</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-trabajamos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Cerca, simple y en serio.</h2>
+      </div>
+      <div class="how">
+        <div><h3>Atención personal</h3><p>Estamos en Tucumán. Te ayudamos a dejar todo andando y, si algo no funciona, hablás con quien lo hizo.</p></div>
+        <div><h3>Pensado para el celular</h3><p>Se instala como una app más, sin tiendas ni descargas. Lo usás entre un cliente y otro.</p></div>
+        <div><h3>Simple a propósito</h3><p>Solo lo que hace falta, con palabras de todos los días. Si hay que explicarlo mucho, lo rehacemos.</p></div>
+        <div><h3>Tus datos, cuidados</h3><p>Conexión segura, copias de seguridad diarias y cada negocio ve solo lo suyo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="container about">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Nosotros</span>
+        <h2>Dos hermanos haciendo software desde Tucumán.</h2>
+      </div>
+      <div>
+        <p>Somos Santiago y Luciano. Arvox Labs empezó escuchando a gente con negocios chicos que pierden horas coordinando por mensajes lo que una buena herramienta resuelve sola.</p>
+        <p class="muted">Construimos de a poco y con quienes lo usan todos los días: cada cosa que hacemos la probamos primero en un negocio real.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <h2>¿Tenés un negocio y querés probar?</h2>
+          <p>Contanos qué hacés y cómo te organizás hoy. Te respondemos nosotros, no un bot.</p>
+        </div>
+        <div class="ways">
+          <a class="btn btn-wa" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Arvox%20Labs" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <a class="btn btn-mail" href="mailto:arvoxlabs@gmail.com">arvoxlabs@gmail.com</a>
+          <span class="raw">WhatsApp: 381 652-3198</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a class="brand" href="#inicio">
+      <img src="img/logo-horizontal.svg" alt="Arvox Labs" width="179" height="30">
+    </a>
+    <ul>
+      <li><a href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener">Arvox Turnos</a></li>
+      <li><a href="https://turnos.arvoxlabs.com.ar/privacidad" target="_blank" rel="noopener">Privacidad</a></li>
+      <li>San Miguel de Tucumán, Argentina</li>
+      <li>© 2026 Arvox Labs</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
