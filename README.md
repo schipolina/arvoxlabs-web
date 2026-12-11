@@ -13,7 +13,7 @@ Es un sitio estático, sin dependencias ni paso de compilación: se edita `index
 | `img/*-negativo.svg` | Logos en negativo (niebla y gris claro, para fondos oscuros). |
 | `img/og.png` | Imagen de 1200 × 630 que muestran WhatsApp y las redes al compartir el link. |
 
-Colores del logo: carbón `#363636`, «LABS» `#616161`, fondo `#F2F2F2` (negativo: `#F2F2F2` y `#A7A7A7` sobre `#363636`). Cada producto conserva su color: Arvox Turnos `#2A40C9`.
+Colores del logo: carbón `#363636`, «LABS» `#616161`, fondo `#F2F2F2` (negativo: `#F2F2F2` y `#A7A7A7` sobre `#363636`). Cada producto tiene su logo (`img/gym/`, `img/turnos/`: el isotipo con un cuadrado del color del producto) y su color: Arvox Gym naranja `#E8501A` (fondo de su página `#111111`), Arvox Turnos azul `#3D5AFE`. En los negativos y en el ícono de la app (fondo carbón), el color del producto se aclara para llegar a 3,5:1: naranja `#EA5D2B`, azul `#6A80FE`; el nombre va en `#BDBDBD`.
 
 ## Ver la página en la computadora
 
