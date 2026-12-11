@@ -68,6 +68,9 @@ section { padding-block: clamp(2.5rem, 7vw, 4.5rem); border-top: 1px solid var(-
 .stage .v { width: min(100%, 260px); }
 .stage .i { width: 96px; }
 .stage .app { width: 112px; }
+/* Product logos: four versions in one row on desktop, two on mobile */
+.grid.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+@media (min-width: 900px) { .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .caption { font-size: 0.9rem; color: var(--muted); }
 .files { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .files a { font: 500 0.85rem var(--mono); padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; background: var(--bg); }
@@ -243,7 +246,7 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
 
     <h3 style="margin-bottom:1rem">Arvox Gym</h3>
-    <div class="grid">
+    <div class="grid four">
       <figure class="card" style="margin:0">
         <div class="stage light"><img class="h" src="../img/gym/logo-horizontal.svg" alt="Arvox Gym, imagotipo horizontal"></div>
         <h3>Imagotipo horizontal</h3>
@@ -262,7 +265,7 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <figure class="card" style="margin:0">
         <div class="stage light"><img class="app" src="../img/gym/icono-app.svg" alt="Arvox Gym, ícono de la app"></div>
         <h3>Ícono de la app</h3>
-        <p class="caption">Isotipo en negativo sobre carbón, con el color del producto en oscuro y las esquinas redondeadas al 22,5 %. Pantalla de inicio y fotos de perfil.</p>
+        <p class="caption">Isotipo en negativo sobre carbón, con el color del producto en oscuro y las esquinas redondeadas al 22,5&nbsp;%. Pantalla de inicio y fotos de perfil.</p>
       </figure>
     </div>
     <div class="grid" style="margin-top:1rem">
@@ -276,7 +279,7 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
       </figure>
     </div>
     <h3 style="margin:2.5rem 0 1rem">Arvox Turnos</h3>
-    <div class="grid">
+    <div class="grid four">
       <figure class="card" style="margin:0">
         <div class="stage light"><img class="h" src="../img/turnos/logo-horizontal.svg" alt="Arvox Turnos, imagotipo horizontal"></div>
         <h3>Imagotipo horizontal</h3>
@@ -295,7 +298,7 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <figure class="card" style="margin:0">
         <div class="stage light"><img class="app" src="../img/turnos/icono-app.svg" alt="Arvox Turnos, ícono de la app"></div>
         <h3>Ícono de la app</h3>
-        <p class="caption">Isotipo en negativo sobre carbón, con el color del producto en oscuro y las esquinas redondeadas al 22,5 %. Pantalla de inicio y fotos de perfil.</p>
+        <p class="caption">Isotipo en negativo sobre carbón, con el color del producto en oscuro y las esquinas redondeadas al 22,5&nbsp;%. Pantalla de inicio y fotos de perfil.</p>
       </figure>
     </div>
     <div class="grid" style="margin-top:1rem">
