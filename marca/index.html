@@ -67,6 +67,10 @@ section { padding-block: clamp(2.5rem, 7vw, 4.5rem); border-top: 1px solid var(-
 .stage .h { width: min(100%, 300px); }
 .stage .v { width: min(100%, 260px); }
 .stage .i { width: 96px; }
+.stage .app { width: 112px; }
+/* Product logos: four versions in one row on desktop, two on mobile */
+.grid.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+@media (min-width: 900px) { .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .caption { font-size: 0.9rem; color: var(--muted); }
 .files { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .files a { font: 500 0.85rem var(--mono); padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; background: var(--bg); }
@@ -143,13 +147,14 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
 
 <main class="container">
   <div class="cover">
-    <span class="eyebrow">Manual de marca · versión 1.0 · 30/11/2026</span>
+    <span class="eyebrow">Manual de marca · versión 1.1 · 11/12/2026</span>
     <h1>Manual de marca de Arvox Labs</h1>
     <p class="lede">Cómo usar el logo, los colores, la tipografía y el tono de Arvox Labs, para que la marca se vea igual en la web, en las apps, en redes y en papel.</p>
     <nav aria-label="Secciones">
       <ul class="toc">
         <li><a href="#marca">La marca</a></li>
         <li><a href="#logo">Logo</a></li>
+        <li><a href="#productos">Logos de los productos</a></li>
         <li><a href="#espacio">Espacio y tamaño</a></li>
         <li><a href="#no">Usos incorrectos</a></li>
         <li><a href="#colores">Colores</a></li>
@@ -182,7 +187,7 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <div class="card">
         <h3>Arvox Gym</h3>
         <p>Gestión de gimnasios: reservas, planes, caja y entrenamiento.</p>
-        <p class="caption">Cada producto tiene su color propio (ver Colores).</p>
+        <p class="caption">Cada producto tiene su logo y su color (ver Logos de los productos).</p>
       </div>
     </div>
     <div class="card" style="margin-top:1rem">
@@ -233,9 +238,85 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
   </section>
 
   <!-- 3 -->
-  <section id="espacio">
+  <section id="productos">
     <div class="head">
       <span class="num">03</span>
+      <h2>Logos de los productos</h2>
+      <p>Cada producto usa el logo de Arvox Labs con su color: uno de los dos cuadrados del isotipo toma el color del producto y su nombre ocupa el lugar de «LABS». Mismas reglas de espacio, tamaño y usos que el logo de Arvox Labs. En fondos oscuros, el color del producto se aclara un poco para que el cuadrado se distinga bien (contraste mínimo 3:1, ver Colores).</p>
+    </div>
+
+    <h3 style="margin-bottom:1rem">Arvox Gym</h3>
+    <div class="grid four">
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="h" src="../img/gym/logo-horizontal.svg" alt="Arvox Gym, imagotipo horizontal"></div>
+        <h3>Imagotipo horizontal</h3>
+        <p class="caption">La versión principal: encabezado de la web, presentaciones, documentos.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="v" src="../img/gym/logo-vertical.svg" alt="Arvox Gym, imagotipo vertical"></div>
+        <h3>Imagotipo vertical</h3>
+        <p class="caption">Espacios más altos que anchos: perfiles, tarjetas, stickers.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="i" src="../img/gym/isotipo.svg" alt="Arvox Gym, isotipo"></div>
+        <h3>Isotipo</h3>
+        <p class="caption">El isotipo con el cuadrado naranja. Ícono de la pestaña y espacios muy chicos.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="app" src="../img/gym/icono-app.svg" alt="Arvox Gym, ícono de la app"></div>
+        <h3>Ícono de la app</h3>
+        <p class="caption">Isotipo en negativo sobre carbón, con el color del producto en oscuro y las esquinas redondeadas al 22,5&nbsp;%. Pantalla de inicio y fotos de perfil.</p>
+      </figure>
+    </div>
+    <div class="grid" style="margin-top:1rem">
+      <figure class="card" style="margin:0">
+        <div class="stage white"><img class="h" src="../img/gym/logo-horizontal.svg" alt="Arvox Gym en positivo"></div>
+        <p class="caption"><b>Positivo</b>: carbón, naranja y gris «GYM» sobre fondos claros.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage dark"><img class="h" src="../img/gym/logo-horizontal-negativo.svg" alt="Arvox Gym en negativo"></div>
+        <p class="caption"><b>Negativo</b>: niebla, naranja para fondos oscuros (#EA5D2B) y gris claro «GYM» sobre carbón o el negro de Arvox Gym.</p>
+      </figure>
+    </div>
+    <h3 style="margin:2.5rem 0 1rem">Arvox Turnos</h3>
+    <div class="grid four">
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="h" src="../img/turnos/logo-horizontal.svg" alt="Arvox Turnos, imagotipo horizontal"></div>
+        <h3>Imagotipo horizontal</h3>
+        <p class="caption">La versión principal: encabezado de la web, presentaciones, documentos.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="v" src="../img/turnos/logo-vertical.svg" alt="Arvox Turnos, imagotipo vertical"></div>
+        <h3>Imagotipo vertical</h3>
+        <p class="caption">Espacios más altos que anchos: perfiles, tarjetas, stickers.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="i" src="../img/turnos/isotipo.svg" alt="Arvox Turnos, isotipo"></div>
+        <h3>Isotipo</h3>
+        <p class="caption">El isotipo con el cuadrado azul. Ícono de la pestaña y espacios muy chicos.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage light"><img class="app" src="../img/turnos/icono-app.svg" alt="Arvox Turnos, ícono de la app"></div>
+        <h3>Ícono de la app</h3>
+        <p class="caption">Isotipo en negativo sobre carbón, con el color del producto en oscuro y las esquinas redondeadas al 22,5&nbsp;%. Pantalla de inicio y fotos de perfil.</p>
+      </figure>
+    </div>
+    <div class="grid" style="margin-top:1rem">
+      <figure class="card" style="margin:0">
+        <div class="stage white"><img class="h" src="../img/turnos/logo-horizontal.svg" alt="Arvox Turnos en positivo"></div>
+        <p class="caption"><b>Positivo</b>: carbón, azul y gris «TURNOS» sobre fondos claros.</p>
+      </figure>
+      <figure class="card" style="margin:0">
+        <div class="stage dark"><img class="h" src="../img/turnos/logo-horizontal-negativo.svg" alt="Arvox Turnos en negativo"></div>
+        <p class="caption"><b>Negativo</b>: niebla, azul para fondos oscuros (#6A80FE) y gris claro «TURNOS» sobre carbón. Nunca sobre el azul de Arvox Turnos: el cuadrado desaparece; ahí va el ícono de la app.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="espacio">
+    <div class="head">
+      <span class="num">04</span>
       <h2>Espacio y tamaño</h2>
       <p>El logo necesita aire para leerse. Alrededor, nada de texto, bordes ni otros logos.</p>
     </div>
@@ -262,10 +343,10 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
   </section>
 
-  <!-- 4 -->
+  <!-- 5 -->
   <section id="no">
     <div class="head">
-      <span class="num">04</span>
+      <span class="num">05</span>
       <h2>Usos incorrectos</h2>
       <p>El logo se usa siempre a partir de los archivos originales, sin modificarlos.</p>
     </div>
@@ -281,10 +362,10 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
   </section>
 
-  <!-- 5 -->
+  <!-- 6 -->
   <section id="colores">
     <div class="head">
-      <span class="num">05</span>
+      <span class="num">06</span>
       <h2>Colores</h2>
       <p>Arvox Labs es monocromática: un carbón y grises neutros. El color lo ponen los productos, cada uno con el suyo. Tocá un código para copiarlo. Los valores CMYK son una conversión aproximada: para imprimir, confirmarlos con la imprenta.</p>
     </div>
@@ -296,13 +377,21 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
     <h3 style="margin:2.25rem 0 1rem">Colores de los productos</h3>
     <div class="swatches" id="product-colors"></div>
-    <p class="caption" style="margin-top:1rem">Arvox Turnos tiene su propio manual de marca (provisorio), con el resto de su paleta.</p>
+    <div class="pair">
+      <div style="background:#111111;color:#f2f2f2"><b style="color:#e8501a">Naranja sobre negro Arvox Gym.</b> <span style="color:#bdbdbd">Contraste 5,0: sirve para títulos grandes, íconos y detalles.</span></div>
+      <div style="background:#f2f2f2;border:1px solid var(--line)"><b style="color:#e8501a">Naranja sobre niebla.</b> <span style="color:#616161">Contraste 3,3: solo en el logo y en elementos grandes, nunca en texto corrido.</span></div>
+    </div>
+    <div class="pair">
+      <div style="background:#3d5afe;color:#ffffff"><b>Blanco sobre azul Arvox Turnos.</b> <span>Contraste 5,1: texto y botones sin problema.</span></div>
+      <div style="background:#f2f2f2;border:1px solid var(--line)"><b style="color:#3d5afe">Azul sobre niebla.</b> <span style="color:#616161">Contraste 4,6: sirve para links y textos destacados.</span></div>
+    </div>
+    <p class="caption" style="margin-top:1rem">Regla para fondos oscuros: el color del producto en su versión «en oscuro», que llega al contraste mínimo de 3:1 para logos e íconos (WCAG 1.4.11). Para textos sobre carbón, siempre niebla o gris claro. La app de Arvox Turnos todavía usa la marca provisoria (azul #2A40C9) hasta que pase al logo nuevo.</p>
   </section>
 
-  <!-- 6 -->
+  <!-- 7 -->
   <section id="tipografia">
     <div class="head">
-      <span class="num">06</span>
+      <span class="num">07</span>
       <h2>Tipografía</h2>
       <p>El nombre del logo es un dibujo: no se escribe con ninguna fuente. Para todo lo demás, una sola familia.</p>
     </div>
@@ -333,10 +422,10 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
   </section>
 
-  <!-- 7 -->
+  <!-- 8 -->
   <section id="elementos">
     <div class="head">
-      <span class="num">07</span>
+      <span class="num">08</span>
       <h2>Elementos</h2>
       <p>Las piezas de la web, para repetirlas igual en presentaciones, redes y nuevas páginas.</p>
     </div>
@@ -354,7 +443,7 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
       <div class="card">
         <h3>Tarjetas de producto</h3>
         <div class="row">
-          <div class="mini-card" style="background:#2a40c9"><b>Arvox Turnos</b><span>Turnos online</span></div>
+          <div class="mini-card" style="background:#3d5afe"><b>Arvox Turnos</b><span>Turnos online</span></div>
           <div class="mini-card" style="background:#111111"><b>Arvox Gym</b><span>Gestión de gimnasios</span></div>
         </div>
         <p class="caption">El color del producto de fondo, texto blanco, esquinas de 22 px.</p>
@@ -366,10 +455,10 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
   </section>
 
-  <!-- 8 -->
+  <!-- 9 -->
   <section id="tono">
     <div class="head">
-      <span class="num">08</span>
+      <span class="num">09</span>
       <h2>Tono</h2>
       <p>Hablamos como alguien de Tucumán que sabe del tema y te lo explica sin vueltas.</p>
     </div>
@@ -396,10 +485,10 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
     </div>
   </section>
 
-  <!-- 9 -->
+  <!-- 10 -->
   <section id="archivos">
     <div class="head">
-      <span class="num">09</span>
+      <span class="num">10</span>
       <h2>Archivos</h2>
       <p>Logos en SVG con fondo transparente, recortados al dibujo. Se pueden agrandar sin perder calidad.</p>
     </div>
@@ -421,6 +510,30 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
         </div>
       </div>
       <div class="card">
+        <h3>Arvox Gym</h3>
+        <div class="files">
+          <a href="../img/gym/logo-horizontal.svg" download="arvox-gym-horizontal.svg">horizontal.svg</a>
+          <a href="../img/gym/logo-vertical.svg" download="arvox-gym-vertical.svg">vertical.svg</a>
+          <a href="../img/gym/isotipo.svg" download="arvox-gym-isotipo.svg">isotipo.svg</a>
+          <a href="../img/gym/logo-horizontal-negativo.svg" download="arvox-gym-horizontal-negativo.svg">horizontal-negativo.svg</a>
+          <a href="../img/gym/logo-vertical-negativo.svg" download="arvox-gym-vertical-negativo.svg">vertical-negativo.svg</a>
+          <a href="../img/gym/isotipo-negativo.svg" download="arvox-gym-isotipo-negativo.svg">isotipo-negativo.svg</a>
+          <a href="../img/gym/icono-app.svg" download="arvox-gym-icono-app.svg">icono-app.svg</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Arvox Turnos</h3>
+        <div class="files">
+          <a href="../img/turnos/logo-horizontal.svg" download="arvox-turnos-horizontal.svg">horizontal.svg</a>
+          <a href="../img/turnos/logo-vertical.svg" download="arvox-turnos-vertical.svg">vertical.svg</a>
+          <a href="../img/turnos/isotipo.svg" download="arvox-turnos-isotipo.svg">isotipo.svg</a>
+          <a href="../img/turnos/logo-horizontal-negativo.svg" download="arvox-turnos-horizontal-negativo.svg">horizontal-negativo.svg</a>
+          <a href="../img/turnos/logo-vertical-negativo.svg" download="arvox-turnos-vertical-negativo.svg">vertical-negativo.svg</a>
+          <a href="../img/turnos/isotipo-negativo.svg" download="arvox-turnos-isotipo-negativo.svg">isotipo-negativo.svg</a>
+          <a href="../img/turnos/icono-app.svg" download="arvox-turnos-icono-app.svg">icono-app.svg</a>
+        </div>
+      </div>
+      <div class="card">
         <h3>Para compartir</h3>
         <div class="files"><a href="../img/og.png" download>og.png (1200 × 630)</a></div>
         <p class="caption">La imagen que muestran WhatsApp y las redes al compartir arvoxlabs.com.ar.</p>
@@ -432,7 +545,7 @@ footer .container { display: flex; flex-wrap: wrap; justify-content: space-betwe
 <footer>
   <div class="container">
     <span>Arvox Labs · San Miguel de Tucumán · arvoxlabs@gmail.com</span>
-    <span>Manual de marca v1.0 · 30/11/2026</span>
+    <span>Manual de marca v1.1 · 11/12/2026</span>
   </div>
 </footer>
 
@@ -448,8 +561,12 @@ const BRAND = [
   ['Blanco', '#FFFFFF', 'Tarjetas sobre la niebla y textos sobre color.', '#363636'],
 ]
 const PRODUCTS = [
-  ['Azul Arvox Turnos', '#2A40C9', 'Color de Arvox Turnos. Texto blanco encima (contraste 7,8).', '#FFFFFF'],
-  ['Negro Arvox Gym', '#111111', 'Color de Arvox Gym. Texto blanco encima (contraste 18,9).', '#FFFFFF'],
+  ['Azul Arvox Turnos', '#3D5AFE', 'El color de Arvox Turnos: el cuadrado del isotipo y los fondos del producto. Texto blanco encima (contraste 5,1).', '#FFFFFF'],
+  ['Azul Turnos en oscuro', '#6A80FE', 'El azul en los logos negativos y el ícono de la app. Contraste 3,5 sobre carbón; el original da 2,4 y no se distingue.', '#FFFFFF'],
+  ['Naranja Arvox Gym', '#E8501A', 'El color de Arvox Gym: el cuadrado del isotipo y los detalles. Para gráficos y acentos, no para texto chico.', '#FFFFFF'],
+  ['Naranja Gym en oscuro', '#EA5D2B', 'El naranja en los logos negativos y el ícono de la app. Contraste 3,5 sobre carbón; el original da 3,2, demasiado justo.', '#FFFFFF'],
+  ['Negro Arvox Gym', '#111111', 'Fondo de la web y las tarjetas de Arvox Gym. Texto blanco encima (contraste 18,9).', '#FFFFFF'],
+  ['Gris claro productos', '#BDBDBD', '«GYM» y «TURNOS» en los logos negativos. En positivo van en el gris LABS #616161.', '#363636'],
 ]
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 function cmyk(h) {
