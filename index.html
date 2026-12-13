@@ -33,6 +33,7 @@
   --line: #dcdcdc;
   --turnos: #3d5afe;   /* Arvox Turnos' blue, from its logo */
   --turnos-tint: #e5e9ff;
+  --turnos-card: #111a5c; /* night blue: the logo's light blue (#6A80FE) reads at 4.6:1 */
   --gym: #111111;
   --font: "Archivo", "Segoe UI", system-ui, sans-serif;
   --radius: 22px;
@@ -100,9 +101,9 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
 .product li { display: flex; gap: 0.6rem; }
 .product li::before { content: ""; flex-shrink: 0; width: 0.45rem; height: 0.45rem; margin-top: 0.6rem; border-radius: 50%; background: currentColor; opacity: 0.55; }
 .product .more { margin-top: auto; padding-top: 0.5rem; }
-.turnos { background: var(--turnos); color: #ffffff; }
+.turnos { background: var(--turnos-card); color: #ffffff; }
 .turnos h3 { color: #ffffff; }
-.turnos .btn { background: #ffffff; color: var(--turnos); border-color: #ffffff; }
+.turnos .btn { background: #ffffff; color: var(--turnos-card); border-color: #ffffff; }
 .turnos .btn:hover { background: var(--turnos-tint); }
 .more-pair { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .turnos .btn-ghost-light { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 60%); }
@@ -197,7 +198,7 @@ footer a { color: var(--muted); }
       </div>
       <div class="products">
         <article class="product turnos">
-          <h3><span class="product-name"><img src="img/turnos/isotipo-sobre-azul.svg" alt="" width="63" height="59">Arvox Turnos</span> <span class="kind">· Turnos online</span></h3>
+          <h3><span class="product-name"><img src="img/turnos/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Turnos</span> <span class="kind">· Turnos online</span></h3>
           <p class="headline">Tus clientes reservan solos; vos confirmás con un toque</p>
           <p class="desc">Para profesionales y consultorios que hoy coordinan todos sus turnos por WhatsApp.</p>
           <ul>
