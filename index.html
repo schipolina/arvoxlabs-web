@@ -296,6 +296,42 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Custom software: a card with a border in both products' colors and a small map of connected pieces */
+.custom-card { display: grid; gap: clamp(2rem, 5vw, 3.5rem); grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; padding: clamp(1.75rem, 5vw, 3.5rem); border: 2px solid transparent; border-radius: calc(var(--radius) + 8px); background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(120deg, var(--gym-accent), #b06ad8 50%, var(--turnos)) border-box; box-shadow: 0 30px 60px rgb(20 24 40 / 8%); }
+.custom-card .section-head { margin-bottom: 0; }
+.custom-card .section-head h2 { font-size: clamp(1.9rem, 4.2vw, 2.6rem); }
+.custom-points { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+.custom-points li { display: flex; gap: 0.9rem; align-items: flex-start; }
+.custom-points .icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--bg); color: var(--ink-strong); }
+.custom-points .icon svg { width: 22px; height: 22px; }
+.custom-points b { display: block; color: var(--ink-strong); font-size: 1.08rem; }
+.custom-points span { color: var(--muted); }
+.custom-card .actions { margin-top: 2rem; }
+.custom-map { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: center; }
+.custom-map::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgb(176 106 216 / 16%), transparent 70%); }
+.custom-map svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.custom-map .lines line { stroke: #cfd3e6; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.custom-map .lines line.flow { stroke: url(#flow); stroke-width: 2.5; stroke-dasharray: 4 10; stroke-linecap: round; }
+.custom-map .hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; display: grid; place-items: center; gap: 0.35rem; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--ink-strong); color: #ffffff; text-align: center; font-size: 0.85rem; font-weight: 700; box-shadow: 0 0 0 8px var(--surface), 0 0 0 10px #ece6f5, 0 20px 40px rgb(20 24 40 / 20%); }
+.custom-map .hub img { width: 34%; height: auto; margin-top: 18%; }
+.custom-map .hub span { margin-bottom: 22%; }
+.custom-map .node { position: absolute; z-index: 2; translate: -50% -50%; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 999px; background: var(--surface); box-shadow: 0 8px 22px rgb(20 24 40 / 12%), 0 0 0 1px rgb(20 24 40 / 6%); font-size: 0.9rem; font-weight: 600; color: var(--ink-strong); white-space: nowrap; }
+.custom-map .node::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+@media (prefers-reduced-motion: no-preference) {
+  .custom-map .lines line.flow { animation: flow 1.6s linear infinite; }
+  .js .custom-map .node, .js .custom-map .hub { opacity: 0; scale: 0.6; transition: opacity 0.5s ease, scale 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .js .custom-map[data-in] .node, .js .custom-map[data-in] .hub { opacity: 1; scale: 1; }
+  .js .custom-map .node:nth-of-type(2) { transition-delay: 0.15s; }
+  .js .custom-map .node:nth-of-type(3) { transition-delay: 0.25s; }
+  .js .custom-map .node:nth-of-type(4) { transition-delay: 0.35s; }
+  .js .custom-map .node:nth-of-type(5) { transition-delay: 0.45s; }
+  .js .custom-map .node:nth-of-type(6) { transition-delay: 0.55s; }
+  .js .custom-map .node:nth-of-type(7) { transition-delay: 0.65s; }
+}
+@keyframes flow { to { stroke-dashoffset: -28; } }
+@media (max-width: 860px) { .custom-card { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .custom-map .node { font-size: 0.78rem; padding: 0.4rem 0.65rem; } }
+
 /* How we start: three steps joined by a line that draws itself, and what never changes */
 .start-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .start-line { position: absolute; left: 16.66%; right: 16.66%; top: 31px; height: 3px; border-radius: 3px; background: var(--line); }
@@ -424,6 +460,7 @@ footer nav a.product-link { display: inline-flex; }
       <ul>
         <li><a href="#arvox-gym">Arvox Gym</a></li>
         <li><a href="#arvox-turnos">Arvox Turnos</a></li>
+        <li><a href="#a-medida">A medida</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a class="cta glow" href="#contacto">Contacto</a></li>
       </ul>
@@ -644,6 +681,41 @@ footer nav a.product-link { display: inline-flex; }
     </div>
   </section>
 
+  <section id="a-medida">
+    <div class="container">
+      <div class="custom-card reveal">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Software a medida</span>
+            <h2>¿Tu negocio necesita algo que no está en ninguna app?</h2>
+            <p>También hacemos software a medida. Escuchamos cómo trabajás y armamos la herramienta que te falta. Puede ser algo chico o un sistema que junte todo tu negocio en un solo lugar.</p>
+          </div>
+          <ul class="custom-points">
+            <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><div><b>Ordenamos lo que hoy está en planillas</b><span>Clientes, pedidos, stock, cobros o lo que necesites llevar.</span></div></li>
+            <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><b>Todo queda conectado</b><span>Se conecta con lo que ya usás, como Mercado Pago, WhatsApp o Google Calendar.</span></div></li>
+            <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><div><b>Se entiende sin explicación</b><span>Lo diseñamos para que lo usen vos, tu equipo y tus clientes desde el celular o la compu.</span></div></li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark glow" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20hablar%20de%20un%20software%20a%20medida%20para%20mi%20negocio" target="_blank" rel="noopener">Contanos tu idea</a>
+          </div>
+        </div>
+        <div class="custom-map" aria-hidden="true">
+          <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs><linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#e8501a"/><stop offset="0.5" stop-color="#b06ad8"/><stop offset="1" stop-color="#3d5afe"/></linearGradient></defs>
+            <line x1="50" y1="50" x2="50" y2="12"/><line class="flow" x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="83" y2="31"/><line class="flow" x1="50" y1="50" x2="83" y2="31"/><line x1="50" y1="50" x2="83" y2="69"/><line class="flow" x1="50" y1="50" x2="83" y2="69"/><line x1="50" y1="50" x2="50" y2="88"/><line class="flow" x1="50" y1="50" x2="50" y2="88"/><line x1="50" y1="50" x2="17" y2="69"/><line class="flow" x1="50" y1="50" x2="17" y2="69"/><line x1="50" y1="50" x2="17" y2="31"/><line class="flow" x1="50" y1="50" x2="17" y2="31"/>
+          </svg>
+          <span class="hub"><img src="img/isotipo-negativo.svg" alt="" width="718" height="671"><span>Tu negocio</span></span>
+          <span class="node" style="left:50%;top:12%;--dot:var(--gym-accent)">Clientes</span>
+          <span class="node" style="left:83%;top:31%;--dot:#b06ad8">Cobros</span>
+          <span class="node" style="left:83%;top:69%;--dot:var(--turnos)">Stock</span>
+          <span class="node" style="left:50%;top:88%;--dot:var(--gym-accent)">Turnos</span>
+          <span class="node" style="left:17%;top:69%;--dot:#1fa45a">WhatsApp</span>
+          <span class="node" style="left:17%;top:31%;--dot:var(--turnos)">Reportes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="nosotros">
     <div class="container">
       <div class="about-intro reveal">
@@ -759,6 +831,7 @@ footer nav a.product-link { display: inline-flex; }
         <a class="product-link" href="#arvox-turnos"><img src="img/turnos/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Turnos</a>
         <a href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Arvox%20Gym" target="_blank" rel="noopener">Solicitar demo de Gym</a>
         <a href="https://turnos.arvoxlabs.com.ar/demo" target="_blank" rel="noopener">Probar la demo de Turnos</a>
+        <a href="#a-medida">Software a medida</a>
       </nav>
       <nav class="foot-col" aria-labelledby="foot-page">
         <h2 id="foot-page">Arvox Labs</h2>
@@ -799,7 +872,7 @@ footer nav a.product-link { display: inline-flex; }
 
 // Things that come in once, when they first appear
 (() => {
-  const items = document.querySelectorAll(".reveal, .step, .start-steps");
+  const items = document.querySelectorAll(".reveal, .step, .start-steps, .custom-map");
   if (!("IntersectionObserver" in window)) { items.forEach((el) => el.setAttribute("data-in", "")); return; }
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
