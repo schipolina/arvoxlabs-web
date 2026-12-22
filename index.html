@@ -113,17 +113,23 @@ header.top.on-dark nav a.cta:hover { background: #e9e9e9; }
 .hero-visual .glow-gym { left: 0; bottom: 4%; background: var(--gym-accent); }
 .hero-visual .glow-turnos { right: 0; top: 2%; background: var(--turnos); }
 .hero-visual .mark { position: absolute; left: 50%; top: 50%; width: 78%; translate: -50% -50%; opacity: 0.06; }
-.hero-visual .hphone { position: absolute; width: 47%; height: auto; filter: drop-shadow(0 24px 40px rgb(0 0 0 / 25%)); }
+/* Each phone takes turns between two screens; its floating card changes with it */
+.hero-visual .hphone { position: absolute; width: 47%; aspect-ratio: 560 / 1176; filter: drop-shadow(0 24px 40px rgb(0 0 0 / 25%)); }
+/* The new screen fades in on top; the old one only goes away once it is covered, so the phone never looks see-through */
+.hero-visual .hphone img { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: auto; opacity: 0; transition: opacity 0s linear 0.8s; }
+.hero-visual .hphone img[data-on] { z-index: 2; opacity: 1; transition: opacity 0.8s ease; }
 .hero-visual .hphone.gym { left: 6%; top: 10%; rotate: -6deg; z-index: 2; }
 .hero-visual .hphone.turnos { right: 5%; top: 2%; rotate: 5deg; z-index: 1; }
-.hero-visual .chip-float { position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem; border-radius: 16px; background: var(--surface); box-shadow: 0 12px 30px rgb(20 24 40 / 16%), 0 0 0 1px rgb(20 24 40 / 5%); font-size: 0.88rem; line-height: 1.25; white-space: nowrap; }
+.hero-visual .chip-float { position: absolute; z-index: 3; display: grid; padding: 0.6rem 0.9rem; border-radius: 16px; background: var(--surface); box-shadow: 0 12px 30px rgb(20 24 40 / 16%), 0 0 0 1px rgb(20 24 40 / 5%); font-size: 0.88rem; line-height: 1.25; white-space: nowrap; }
+.hero-visual .chip-state { grid-area: 1 / 1; display: flex; align-items: center; gap: 0.6rem; opacity: 0; transform: translateY(6px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.hero-visual .chip-state[data-on] { opacity: 1; transform: none; transition-delay: 0.25s; }
 .hero-visual .chip-float b { display: block; color: var(--ink-strong); }
 .hero-visual .chip-float small { display: block; color: var(--muted); font-size: 0.78rem; }
-.hero-visual .chip-float .ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; font-size: 1rem; font-weight: 800; }
+.hero-visual .chip-float .ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; font-size: 0.95rem; font-weight: 800; }
 .hero-visual .chip-float.one { right: -2%; bottom: 20%; }
 .hero-visual .chip-float.one .ic { background: var(--turnos-tint); color: var(--turnos); }
 .hero-visual .chip-float.two { left: -4%; top: 4%; }
-.hero-visual .chip-float.two .ic { background: rgb(232 80 26 / 12%); }
+.hero-visual .chip-float.two .ic { background: rgb(232 80 26 / 12%); color: #c94415; }
 /* They come in when the page opens, then float slowly */
 @media (prefers-reduced-motion: no-preference) {
   .js .hero-visual .hphone, .js .hero-visual .chip-float { animation: hero-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -444,10 +450,22 @@ footer nav a.product-link { display: inline-flex; }
       <span class="glow-gym"></span>
       <span class="glow-turnos"></span>
       <img class="mark" src="img/isotipo.svg" alt="" width="718" height="671">
-      <img class="hphone turnos" src="img/turnos/app/m-pagina.webp" alt="" width="560" height="1176">
-      <img class="hphone gym" src="gym/img/m-home.webp" alt="" width="560" height="1176">
-      <div class="chip-float two"><span class="ic">🔥</span><div><b>2 semanas seguidas</b><small>Arvox Gym</small></div></div>
-      <div class="chip-float one"><span class="ic">✓</span><div><b>Turno confirmado</b><small>Arvox Turnos</small></div></div>
+      <div class="hphone turnos">
+        <img src="img/turnos/app/m-pagina.webp" alt="" width="560" height="1176" data-on>
+        <img src="img/turnos/app/m-confirmado.webp" alt="" width="560" height="1176">
+      </div>
+      <div class="hphone gym">
+        <img src="gym/img/m-book.webp" alt="" width="560" height="1176" data-on>
+        <img src="gym/img/m-sell.webp" alt="" width="560" height="1176">
+      </div>
+      <div class="chip-float two">
+        <div class="chip-state" data-on><span class="ic">✓</span><div><b>Clase reservada</b><small>Arvox Gym · jueves 16:00</small></div></div>
+        <div class="chip-state"><span class="ic">$</span><div><b>Plan cobrado</b><small>Arvox Gym · $45.000</small></div></div>
+      </div>
+      <div class="chip-float one">
+        <div class="chip-state" data-on><span class="ic">↗</span><div><b>Turno pedido</b><small>Arvox Turnos · martes 9:00</small></div></div>
+        <div class="chip-state"><span class="ic">✓</span><div><b>Turno confirmado</b><small>Arvox Turnos · por WhatsApp</small></div></div>
+      </div>
     </div>
   </div>
 
@@ -762,6 +780,23 @@ footer nav a.product-link { display: inline-flex; }
   </div>
 </footer>
 <script>
+// Hero: the phones take turns to change screen, and each floating card follows its phone
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const pairs = [
+    [".hphone.gym img", ".chip-float.two .chip-state"],
+    [".hphone.turnos img", ".chip-float.one .chip-state"],
+  ].map(([screens, cards]) => [...document.querySelectorAll(screens)].map((el, i) => [el, document.querySelectorAll(cards)[i]]));
+  let turn = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const pair = pairs[turn % 2];
+    const next = (pair.findIndex(([screen]) => screen.hasAttribute("data-on")) + 1) % pair.length;
+    pair.forEach(([screen, card], i) => { screen.toggleAttribute("data-on", i === next); card.toggleAttribute("data-on", i === next); });
+    turn++;
+  }, 3200);
+})();
+
 // Things that come in once, when they first appear
 (() => {
   const items = document.querySelectorAll(".reveal, .step, .start-steps");
