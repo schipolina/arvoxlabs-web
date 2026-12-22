@@ -11,6 +11,7 @@ Es un sitio estático, sin dependencias ni paso de compilación: se edita `index
 | `img/logo-horizontal.svg`, `img/logo-vertical.svg`, `img/isotipo.svg` | Logos oficiales con fondo transparente, recortados al dibujo. Originales en `Documents\arvox-labs\logos\SVGs`. |
 | `marca/index.html` | Manual de marca (logo, versiones, colores, tipografía, elementos, tono, archivos). Se ve en `arvoxlabs.com.ar/marca`; no aparece en Google (`noindex`). |
 | `img/*-negativo.svg` | Logos en negativo (niebla y gris claro, para fondos oscuros). |
+| `img/turnos/app/` | Capturas de Arvox Turnos para la portada, con marco de notebook (`d-*`, 1400 × 875) y de celular (`m-*`, 560 × 1176), del mismo tamaño que las de Arvox Gym (`gym/img/`). Salen de los negocios de ejemplo de `create_demo_data`. |
 | `img/og.png` | Imagen de 1200 × 630 que muestran WhatsApp y las redes al compartir el link. |
 
 Colores del logo: carbón `#363636`, «LABS» `#616161`, fondo `#F2F2F2` (negativo: `#F2F2F2` y `#A7A7A7` sobre `#363636`). Cada producto tiene su logo (`img/gym/`, `img/turnos/`: el isotipo con un cuadrado del color del producto) y su color: Arvox Gym naranja `#E8501A` (fondo de su página `#111111`), Arvox Turnos azul `#3D5AFE`. En los negativos y en el ícono de la app (fondo carbón), el color del producto se aclara para llegar a 3,5:1: naranja `#EA5D2B`, azul `#6A80FE`; el nombre va en `#BDBDBD`.

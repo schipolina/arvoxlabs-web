@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<script>document.documentElement.classList.add("js");</script>
 <style>
 /* Arvox Labs: monochrome like the logo (charcoal on light grey); each product keeps its own color. */
 :root {
@@ -35,6 +36,7 @@
   --turnos-tint: #e5e9ff;
   --turnos-card: #111a5c; /* night blue: the logo's light blue (#6A80FE) reads at 4.6:1 */
   --gym: #111111;
+  --gym-accent: #e8501a; /* Arvox Gym's orange, from its logo */
   --font: "Archivo", "Segoe UI", system-ui, sans-serif;
   --radius: 22px;
 }
@@ -93,33 +95,129 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
 .section-head h2 { font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 800; }
 .section-head p { color: var(--muted); font-size: 1.1rem; }
 
-/* Products */
-.products { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.product { border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
-.product h3 { font-size: clamp(1.7rem, 4.5vw, 2.2rem); font-weight: 800; }
-.product ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-.product li { display: flex; gap: 0.6rem; }
-.product li::before { content: ""; flex-shrink: 0; width: 0.45rem; height: 0.45rem; margin-top: 0.6rem; border-radius: 50%; background: currentColor; opacity: 0.55; }
-.product .more { margin-top: auto; padding-top: 0.5rem; }
-.turnos { background: var(--turnos-card); color: #ffffff; }
-.turnos h3 { color: #ffffff; }
-.turnos .btn { background: #ffffff; color: var(--turnos-card); border-color: #ffffff; }
-.turnos .btn:hover { background: var(--turnos-tint); }
-.more-pair { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.turnos .btn-ghost-light { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 60%); }
-.turnos .btn-ghost-light:hover { background: rgb(255 255 255 / 12%); }
+/* Products: one band per product. Each band has a feature tour:
+   on a phone every step has its own scene; on a computer (60rem+) one scene stays fixed
+   and changes with the step in the middle of the screen. */
+#productos { padding-bottom: 0; }
+.band { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.band-gym { background: var(--gym); color: #e9e9e9; }
+.band-turnos { background: linear-gradient(180deg, var(--bg), #e9ecfb 18%, #e9ecfb 82%, var(--bg)); }
+.product-head { display: flex; flex-direction: column; gap: 0.9rem; max-width: 44rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
+.product-head h3 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; }
+.product-head .headline { font-size: clamp(1.25rem, 3.4vw, 1.6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.product-head p.desc { font-size: 1.1rem; color: var(--muted); }
+.band-gym .product-head h3, .band-gym .product-head .headline { color: #ffffff; }
+.band-gym .product-head p.desc { color: #a7a7a7; }
+.band-turnos .product-head .headline { color: var(--turnos-card); }
 /* Product name with its isotype; inline so «· kind» keeps the name's baseline */
 .product-name { white-space: nowrap; }
 .product-name img { display: inline-block; height: 0.8em; width: auto; margin-right: 0.3em; vertical-align: -0.04em; }
-.gym { background: var(--gym); color: #e9e9e9; }
-.gym h3 { color: #ffffff; }
-.gym .btn { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 55%); }
-.gym .btn:hover { border-color: #ffffff; }
-.product p.desc { font-size: 1.1rem; opacity: 0.92; }
-.product p.in-use { align-self: flex-start; padding: 0.4rem 0.85rem; border: 1px solid rgb(255 255 255 / 35%); border-radius: 999px; font-size: 0.9rem; font-weight: 600; line-height: 1.35; color: #ffffff; }
-.product .kind { font-weight: 400; font-size: 0.6em; letter-spacing: 0; opacity: 0.75; white-space: nowrap; }
-.product .headline { font-size: clamp(1.25rem, 3.4vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #ffffff; }
-.product li b { font-weight: 700; color: #ffffff; }
+.kind { font-weight: 400; font-size: 0.45em; letter-spacing: 0; opacity: 0.75; white-space: nowrap; }
+.tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.band-gym .tag { background: rgb(232 80 26 / 16%); color: #ff8a5c; }
+.band-turnos .tag { background: var(--turnos-tint); color: var(--turnos); }
+
+/* The scene: a laptop with a phone in front, both with the app's real screens */
+.scene { position: relative; width: 100%; max-width: 40rem; aspect-ratio: 1.22; margin-inline: auto; border-radius: 28px; overflow: hidden; }
+.band-gym .scene { background: radial-gradient(120% 90% at 85% 100%, rgb(232 80 26 / 30%), transparent 60%), radial-gradient(circle, rgb(255 255 255 / 7%) 1px, transparent 1.5px) 0 0 / 18px 18px, #1a1a1a; }
+.band-turnos .scene { background: radial-gradient(120% 90% at 85% 100%, rgb(61 90 254 / 22%), transparent 60%), radial-gradient(circle, rgb(42 64 201 / 13%) 1px, transparent 1.5px) 0 0 / 18px 18px, linear-gradient(160deg, #f6f7ff, #dfe4ff); }
+.scene { container-type: inline-size; }
+.scene .big { position: absolute; top: -2%; right: 4%; font: 800 34cqw / 1 var(--font); letter-spacing: -0.05em; user-select: none; }
+.band-gym .scene .big { color: rgb(255 255 255 / 5%); }
+.band-turnos .scene .big { color: rgb(42 64 201 / 8%); }
+.scene img { position: absolute; display: block; height: auto; filter: drop-shadow(0 18px 30px rgb(0 0 0 / 28%)); }
+.scene .laptop { left: 3%; top: 9%; width: 82%; }
+.scene .phone { right: 4%; bottom: 5%; width: 25%; }
+.scene.solo .laptop { left: 8%; top: 17%; width: 84%; }
+/* Only phones: one in the middle, or three side by side */
+.scene.phones img { top: 8%; width: 34%; left: 33%; right: auto; bottom: auto; }
+.scene.phones img:nth-child(3) { left: 4%; top: 14%; width: 29%; }
+.scene.phones img:nth-child(4) { left: auto; right: 4%; top: 14%; width: 29%; }
+
+/* The text of each step */
+.steps { margin: 0; padding: 0; list-style: none; }
+.step { display: grid; gap: 1.75rem; align-items: center; }
+.step + .step { margin-top: 3.5rem; }
+.copy { max-width: 30rem; }
+.copy .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; }
+.copy .kicker { margin-left: 0.6rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.copy h4 { margin: 0.8rem 0 0.5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.copy p { color: var(--muted); font-size: 1.08rem; }
+.checks { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+.checks li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.checks li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%; background: var(--check-bg) var(--check) center / 100% no-repeat; }
+.band-gym .copy h4 { color: #ffffff; }
+.band-gym .copy p { color: #a7a7a7; }
+.band-gym .copy .num { background: var(--gym-accent); color: #ffffff; }
+.band-gym .copy .kicker { color: #ff8a5c; }
+.band-gym .checks { --check-bg: rgb(232 80 26 / 20%); --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%23ff8a5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.band-turnos .copy .num { background: var(--turnos); color: #ffffff; }
+.band-turnos .copy .kicker { color: var(--turnos); }
+.band-turnos .checks { --check-bg: var(--turnos-tint); --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%233d5afe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.tour-sticky { display: none; }
+
+/* Buttons at the end of each product */
+.product-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.band-gym .btn-solid { background: #ffffff; color: var(--gym); border-color: #ffffff; }
+.band-gym .btn-solid:hover { background: #e9e9e9; }
+.band-gym .btn-outline { color: #ffffff; border-color: rgb(255 255 255 / 45%); }
+.band-gym .btn-outline:hover { border-color: #ffffff; }
+.band-turnos .btn-solid { background: var(--turnos); color: #ffffff; border-color: var(--turnos); }
+.band-turnos .btn-solid:hover { background: #2a40c9; border-color: #2a40c9; }
+.band-turnos .btn-outline { color: var(--turnos-card); border-color: var(--turnos-card); }
+.band-turnos .btn-outline:hover { background: #ffffff; }
+.shots-note { margin-top: 1.25rem; font-size: 0.92rem; color: var(--muted); }
+.band-gym .shots-note { color: #8a8a8a; }
+
+/* Phone: each scene comes in as it appears (only when the script runs) */
+.js .step .scene img, .js .step .copy, .js .step .checks li { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js .step[data-in] .scene img, .js .step[data-in] .copy, .js .step[data-in] .checks li { opacity: 1; transform: none; }
+.js .step .scene .phone { transition-delay: 0.25s; }
+.js .step .checks li:nth-child(1) { transition-delay: 0.3s; }
+.js .step .checks li:nth-child(2) { transition-delay: 0.42s; }
+.js .step .checks li:nth-child(3) { transition-delay: 0.54s; }
+
+/* Computer: the scene stays fixed and follows the step in the middle */
+@media (min-width: 60rem) {
+  .js .tour { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 3rem; }
+  .js .tour-sticky { position: sticky; top: 4.25rem; order: 2; display: flex; flex-direction: column; justify-content: center; gap: 1rem; height: calc(100vh - 4.25rem); }
+  .js .tour-sticky .stage { position: relative; width: 100%; max-width: min(46rem, calc((100vh - 8rem) * 1.22)); aspect-ratio: 1.22; margin-inline: auto; }
+  .js .tour-sticky .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease; }
+  .js .tour-sticky .scene img { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease; transform: translateY(16px) scale(0.97); }
+  .js .tour-sticky .scene .phone { transform: translate(12px, 28px); transition-delay: 0.08s; }
+  .js .tour-sticky .scene[data-on] { opacity: 1; }
+  .js .tour-sticky .scene[data-on] img { transform: none; }
+  .js .step .scene { display: none; }
+  .js .step { min-height: 72vh; }
+  .js .step:first-child { min-height: 56vh; align-items: start; padding-top: 4vh; }
+  .js .step:last-child { min-height: 60vh; }
+  .js .step + .step { margin-top: 0; }
+  .js .step .copy { opacity: 0.28; transform: none; transition: opacity 0.4s ease; }
+  .js .step[data-on] .copy { opacity: 1; }
+  .js .step .checks li { opacity: 1; transform: none; }
+  .progress { display: flex; justify-content: center; gap: 6px; }
+  .progress i { width: 22px; height: 4px; border-radius: 2px; transition: width 0.3s, background 0.3s; }
+  .band-gym .progress i { background: #333333; }
+  .band-gym .progress i[data-on] { width: 36px; background: var(--gym-accent); }
+  .band-turnos .progress i { background: #c9d0f5; }
+  .band-turnos .progress i[data-on] { width: 36px; background: var(--turnos); }
+}
+
+/* Glowing trail that goes around the contact buttons */
+@property --trail { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.glow { position: relative; isolation: isolate; }
+.glow::before, .glow::after { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; pointer-events: none; background: conic-gradient(from var(--trail), transparent 0 62%, var(--gym-accent) 78%, #ffb08f 86%, var(--turnos) 94%, transparent 100%); }
+.glow::before { padding: 2.5px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.glow::after { inset: 0; filter: blur(12px); opacity: 0.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .glow::before, .glow::after { animation: trail 3.2s linear infinite; }
+  .glow:hover::before, .glow:hover::after { animation-duration: 1.6s; }
+}
+@keyframes trail { to { --trail: 360deg; } }
+
+/* Sections that come in as they appear */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js .reveal[data-in] { opacity: 1; transform: none; }
 
 /* How we work */
 .how { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -127,12 +225,23 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
 .how h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
 .how p { color: var(--muted); }
 
-/* About */
-.about { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-.about p { font-size: 1.15rem; }
-.about p + p { margin-top: 1rem; }
-.about .muted { color: var(--muted); }
-@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+/* About: who we are */
+.about-intro { display: grid; gap: 1.5rem 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; margin-bottom: 2.5rem; }
+.about-intro .section-head { margin-bottom: 0; }
+.about-intro p { font-size: 1.15rem; }
+.people { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.person { position: relative; overflow: hidden; background: var(--surface); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.25rem); display: flex; flex-direction: column; gap: 0.9rem; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.person:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(0 0 0 / 8%); }
+.person::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: var(--person-color); opacity: 0.1; }
+.person.santiago { --person-color: var(--turnos); }
+.person.luciano { --person-color: var(--gym-accent); }
+.person .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-strong); color: #ffffff; font-size: 1.8rem; font-weight: 800; box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--person-color); }
+.person h3 { font-size: 1.6rem; font-weight: 800; }
+.person .role { font-weight: 700; color: var(--person-color); }
+.person .years { align-self: flex-start; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--bg); font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.person p { color: var(--muted); }
+.about-close { margin-top: 1.75rem; font-size: 1.15rem; color: var(--ink); }
+@media (max-width: 760px) { .about-intro { grid-template-columns: 1fr; } }
 
 /* Contact */
 .contact { background: var(--ink-strong); color: #e9e9e9; border-radius: calc(var(--radius) + 6px); padding: clamp(2rem, 6vw, 3.5rem); display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; }
@@ -153,6 +262,10 @@ footer .brand img { height: 24px; }
 footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
 footer a { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .step .scene img, .js .step .copy, .js .step .checks li, .js .tour-sticky .scene img { opacity: 1; transform: none; transition: none; }
+  .js .tour-sticky .scene { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -164,10 +277,10 @@ footer a { color: var(--muted); }
     </a>
     <nav aria-label="Secciones">
       <ul>
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="#arvox-gym">Arvox Gym</a></li>
+        <li><a href="#arvox-turnos">Arvox Turnos</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
-        <li><a class="cta" href="#contacto">Contacto</a></li>
+        <li><a class="cta glow" href="#contacto">Contacto</a></li>
       </ul>
     </nav>
   </div>
@@ -181,7 +294,7 @@ footer a { color: var(--muted); }
       <p class="lede">Hacemos aplicaciones simples que se usan desde el celular. Con ellas dejás de coordinar todo por WhatsApp y tenés tus turnos, tus clientes y tus clases en orden. Y cuando necesitás algo, nos escribís a nosotros.</p>
       <div class="actions">
         <a class="btn btn-dark" href="#productos">Ver productos</a>
-        <a class="btn btn-light" href="#contacto">Hablemos</a>
+        <a class="btn btn-light glow" href="#contacto">Hablemos</a>
       </div>
     </div>
     <div class="hero-mark" aria-hidden="true">
@@ -191,52 +304,171 @@ footer a { color: var(--muted); }
 
   <section id="productos">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Productos</span>
         <h2>Dos productos hechos con el mismo cuidado.</h2>
         <p>Cada uno nació de un problema real de un negocio de Tucumán y se sigue construyendo junto a quienes lo usan.</p>
       </div>
-      <div class="products">
-        <article class="product turnos">
-          <h3><span class="product-name"><img src="img/turnos/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Turnos</span> <span class="kind">· Turnos online</span></h3>
-          <p class="headline">Tus clientes reservan solos; vos confirmás con un toque</p>
-          <p class="desc">Para profesionales y consultorios que hoy coordinan todos sus turnos por WhatsApp.</p>
-          <ul>
-            <li><span><b>Tu página de turnos.</b> Lleva tu logo y tus colores. El cliente elige el servicio, el día y la hora sin registrarse.</span></li>
-            <li><span><b>Mensajes listos.</b> Las confirmaciones, los recordatorios y los avisos salen armados por WhatsApp desde tu número.</span></li>
-            <li><span><b>Cambios sin llamadas.</b> Cada cliente tiene su link para cambiar o cancelar dentro del plazo que elijas.</span></li>
-            <li><span><b>Seña por transferencia o Mercado Pago.</b> El cliente paga desde el link de su turno. Si no paga a tiempo, el turno se libera solo.</span></li>
-            <li><span><b>Resumen del mes.</b> Ves cuánto facturaste, cuántos turnos atendiste y qué servicios se venden más.</span></li>
-            <li><span><b>Google Calendar.</b> Cada turno aparece en tu calendario y se actualiza si cambia.</span></li>
-            <li><span><b>Sin descargas.</b> Funciona desde el navegador y se instala en la pantalla de inicio como una app.</span></li>
-          </ul>
-          <div class="more more-pair"><a class="btn" href="https://turnos.arvoxlabs.com.ar/demo" target="_blank" rel="noopener">Probar la demo</a><a class="btn btn-ghost-light" href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener">Conocer Arvox Turnos</a></div>
-        </article>
-        <article class="product gym">
-          <h3><span class="product-name"><img src="img/gym/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Gym</span> <span class="kind">· Gestión de gimnasios</span></h3>
-          <p class="headline">Todo tu gimnasio en una sola app</p>
-          <p class="desc">Junta las reservas, los planes, la caja y el entrenamiento en un mismo lugar para el gimnasio, sus entrenadores y sus alumnos.</p>
-          <ul>
-            <li><span><b>Reservas por turno.</b> Cada alumno reserva su lugar desde el celular según el cupo de cada horario. Si cancela a tiempo, recupera la clase.</span></li>
-            <li><span><b>Planes y clases.</b> Cada reserva descuenta una clase del plan del alumno. Los planes vencen solos y la app avisa cuando quedan pocas clases.</span></li>
-            <li><span><b>Caja diaria.</b> Anotás los cobros y los gastos y cerrás la caja con el efectivo y las transferencias. También ves un resumen del mes.</span></li>
-            <li><span><b>Planificaciones.</b> Los entrenadores arman las rutinas y cada alumno las ve en el celular y marca las clases que completó.</span></li>
-            <li><span><b>Constancia que se ve.</b> Las rachas semanales y el ranking mensual hacen que los alumnos quieran volver.</span></li>
-            <li><span><b>Sin descargas.</b> Funciona desde el navegador y se instala en la pantalla de inicio como una app.</span></li>
-          </ul>
-          <div class="more"><a class="btn" href="gym/">Conocer Arvox Gym</a></div>
-        </article>
+    </div>
+
+    <div id="arvox-gym" class="band band-gym">
+      <div class="container">
+        <div class="product-head reveal">
+          <span class="tag">Gestión de gimnasios</span>
+          <h3><span class="product-name"><img src="img/gym/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Gym</span></h3>
+          <p class="headline">Todo tu gimnasio en una sola app.</p>
+          <p class="desc">Junta las reservas, los planes, la caja y el entrenamiento en un mismo lugar. La usan el gimnasio, sus profes y sus alumnos, y cada uno ve lo suyo.</p>
+        </div>
+          <div class="tour">
+            <div class="tour-sticky" aria-hidden="true"><div class="stage"></div><div class="progress"></div></div>
+            <ol class="steps">
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">1</span><img class="laptop" src="gym/img/d-weekly.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="gym/img/m-book.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">1</span><span class="kicker">Alumnos</span>
+        <h4>Reservan su turno desde el celular.</h4>
+        <p>Cada alumno ve los horarios de la semana y cuántos lugares quedan en cada uno. Si cancela a tiempo, recupera la clase.</p>
+        <ul class="checks"><li>Cada reserva descuenta una clase de su plan</li><li>Les llega un aviso antes de cada clase</li><li>Vos ves cómo se llenan los turnos en el informe de la semana</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">2</span><img class="laptop" src="gym/img/d-programs.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="gym/img/m-training.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">2</span><span class="kicker">Profes</span>
+        <h4>Planifican en minutos.</h4>
+        <p>Arman la planificación juntando rutinas modelo. El alumno la ve al instante en su celular y marca cada clase que completó.</p>
+        <ul class="checks"><li>Ven quién terminó su planificación y quién no tiene una</li><li>Ven quién viene a cada turno y cuáles son sus lesiones</li><li>Ven con qué peso trabaja cada alumno</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">3</span><img class="laptop" src="gym/img/d-cash.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="gym/img/m-sell.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">3</span><span class="kicker">Mostrador</span>
+        <h4>La caja del día sin planillas.</h4>
+        <p>Vender un plan carga las clases del alumno y el cobro en la caja al mismo tiempo. Se usa desde la compu o desde el celular.</p>
+        <ul class="checks"><li>Se puede cobrar una parte en efectivo y otra por transferencia</li><li>Si el alumno paga menos, queda anotado lo que debe</li><li>Al cerrar la caja ves lo esperado, lo contado y la diferencia</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene solo" aria-hidden="true"><span class="big">4</span><img class="laptop" src="gym/img/d-dashboard-money.webp" alt="" width="1400" height="875" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">4</span><span class="kicker">Vos</span>
+        <h4>Ves el negocio de un vistazo.</h4>
+        <p>El dashboard muestra los ingresos, los gastos y el resultado del mes. También lo compara con el mes anterior.</p>
+        <ul class="checks"><li>Ves los ingresos por plan y por forma de pago</li><li>Ves los gastos por categoría</li><li>Recibís un informe cada semana y otro al cerrar el mes</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene phones" aria-hidden="true"><span class="big">5</span><img class="phone" src="gym/img/m-ranking.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">5</span><span class="kicker">Alumnos</span>
+        <h4>La constancia se ve y dan ganas de volver.</h4>
+        <p>Cada alumno ve su racha de semanas seguidas y su puesto en el ranking del mes.</p>
+        <ul class="checks"><li>Anotan sus pesos y la app les reconoce cada récord</li><li>Comparten su foto en las redes con el logo del gimnasio</li><li>Les llega un aviso cuando se vence su plan</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene phones" aria-hidden="true"><span class="big">6</span><img class="phone" src="gym/img/m-brand-orange.webp" alt="" width="560" height="1176" loading="lazy"><img class="phone" src="gym/img/m-brand-green.webp" alt="" width="560" height="1176" loading="lazy"><img class="phone" src="gym/img/m-brand-blue.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">6</span><span class="kicker">Tu marca</span>
+        <h4>Tus alumnos ven tu gimnasio.</h4>
+        <p>La app lleva tu logo y tus colores, y aparece con tu ícono en el celular. Se instala desde el navegador y no hace falta pasar por las tiendas.</p>
+        <ul class="checks"><li>Funciona en iPhone y en Android</li><li>Cada uno entra con su usuario y ve lo suyo</li><li>Nosotros la dejamos lista con tus planes y horarios</li></ul>
+      </div>
+    </li>
+            </ol>
+          </div>
+        <div class="product-cta">
+          <a class="btn btn-solid" href="gym/">Conocer Arvox Gym</a>
+          <a class="btn btn-outline" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Arvox%20Gym" target="_blank" rel="noopener">Pedí una demo</a>
+        </div>
+        <p class="shots-note">Las pantallas son de la app real, con datos de prueba.</p>
+      </div>
+    </div>
+
+    <div id="arvox-turnos" class="band band-turnos">
+      <div class="container">
+        <div class="product-head reveal">
+          <span class="tag">Turnos online</span>
+          <h3><span class="product-name"><img src="img/turnos/isotipo.svg" alt="" width="63" height="59">Arvox Turnos</span></h3>
+          <p class="headline">Tus clientes reservan solos y vos confirmás con un toque.</p>
+          <p class="desc">Es para profesionales y consultorios que hoy coordinan todos sus turnos por WhatsApp. Funciona desde el navegador y se instala en el celular como una app.</p>
+        </div>
+          <div class="tour">
+            <div class="tour-sticky" aria-hidden="true"><div class="stage"></div><div class="progress"></div></div>
+            <ol class="steps">
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">1</span><img class="laptop" src="img/turnos/app/d-pagina.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="img/turnos/app/m-reserva.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">1</span><span class="kicker">Tus clientes</span>
+        <h4>Reservan solos desde tu link.</h4>
+        <p>Eligen el servicio, el profesional, el día y la hora entre tus horarios libres. No necesitan crear una cuenta.</p>
+        <ul class="checks"><li>Solo ven los horarios que tenés libres</li><li>Tu página lleva tu logo y tus colores</li><li>Cada cliente tiene su link para cambiar o cancelar</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">2</span><img class="laptop" src="img/turnos/app/d-hoy.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="img/turnos/app/m-confirmado.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">2</span><span class="kicker">Vos</span>
+        <h4>Confirmás con un toque.</h4>
+        <p>Se abre tu WhatsApp con el mensaje ya escrito y el link para que el cliente cancele o cambie su turno.</p>
+        <ul class="checks"><li>Usás tu propio número de WhatsApp</li><li>Te llega un aviso al celular cuando entra un turno</li><li>Si no podés atenderlo, lo rechazás y le avisás</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">3</span><img class="laptop" src="img/turnos/app/d-agenda.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="img/turnos/app/m-agenda.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">3</span><span class="kicker">Tu agenda</span>
+        <h4>Ves tu agenda por día, por semana o por mes.</h4>
+        <p>Cada turno aparece con su estado. Ahí también cargás los turnos que te piden por chat y bloqueás tus vacaciones.</p>
+        <ul class="checks"><li>Los feriados ya aparecen marcados</li><li>Si atienden varios, ves la agenda de cada profesional</li><li>Si querés, cada turno se copia a tu Google Calendar</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">4</span><img class="laptop" src="img/turnos/app/d-clientes.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="img/turnos/app/m-clientes.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">4</span><span class="kicker">Tus clientes</span>
+        <h4>La lista de clientes se arma sola.</h4>
+        <p>Cada reserva suma al cliente con su celular y sus turnos. En la computadora la ves como una tabla que se ordena por columna.</p>
+        <ul class="checks"><li>Ves el próximo y el último turno de cada uno</li><li>Ves cuántas veces vino y cuántas faltó</li><li>Le escribís por WhatsApp desde su ficha</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">5</span><img class="laptop" src="img/turnos/app/d-mensajes.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="img/turnos/app/m-avisos.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">5</span><span class="kicker">Avisos y señas</span>
+        <h4>Recordatorios y señas sin perseguir a nadie.</h4>
+        <p>La app te arma los recordatorios del día siguiente para que los mandes por WhatsApp. Si cobrás seña, el cliente la paga desde el link de su turno.</p>
+        <ul class="checks"><li>Escribís los mensajes una vez y a tu manera</li><li>La seña se paga por transferencia o por Mercado Pago</li><li>Si no paga a tiempo, el turno se libera solo</li></ul>
+      </div>
+    </li>
+              <li class="step">
+      <div class="scene" aria-hidden="true"><span class="big">6</span><img class="laptop" src="img/turnos/app/d-resumen.webp" alt="" width="1400" height="875" loading="lazy"><img class="phone" src="img/turnos/app/m-resumen.webp" alt="" width="560" height="1176" loading="lazy"></div>
+      <div class="copy">
+        <span class="num">6</span><span class="kicker">Vos</span>
+        <h4>Ves cómo viene el negocio.</h4>
+        <p>El resumen del mes muestra cuánto facturaste, cuántos turnos atendiste y qué servicios se venden más.</p>
+        <ul class="checks"><li>Lo compara con el mes anterior</li><li>Ves los turnos y los ingresos de cada profesional</li><li>Ves cuántos clientes son nuevos y cuántos volvieron</li></ul>
+      </div>
+    </li>
+            </ol>
+          </div>
+        <div class="product-cta">
+          <a class="btn btn-solid" href="https://turnos.arvoxlabs.com.ar/demo" target="_blank" rel="noopener">Probar la demo</a>
+          <a class="btn btn-outline" href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener">Conocer Arvox Turnos</a>
+        </div>
+        <p class="shots-note">Las pantallas son de la app real, con datos de prueba.</p>
       </div>
     </div>
   </section>
 
   <section id="como-trabajamos">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Cómo trabajamos</span>
         <h2>Cerca, simple y en serio.</h2>
       </div>
-      <div class="how">
+      <div class="how reveal">
         <div><h3>Atención personal</h3><p>Estamos en Tucumán. Te ayudamos a dejar todo andando y, si algo no funciona, hablás con quien lo hizo.</p></div>
         <div><h3>Pensado para el celular</h3><p>Se instala como una app más y no necesita tiendas ni descargas. Lo usás entre un cliente y otro.</p></div>
         <div><h3>Simple a propósito</h3><p>Tiene solo lo que hace falta y usa palabras de todos los días. Si hay que explicarlo mucho, lo rehacemos.</p></div>
@@ -246,27 +478,47 @@ footer a { color: var(--muted); }
   </section>
 
   <section id="nosotros">
-    <div class="container about">
-      <div class="section-head" style="margin-bottom:0">
-        <span class="eyebrow">Nosotros</span>
-        <h2>Dos hermanos haciendo software desde Tucumán.</h2>
+    <div class="container">
+      <div class="about-intro reveal">
+        <div class="section-head">
+          <span class="eyebrow">Nosotros</span>
+          <h2>Somos dos hermanos que hacen software desde Tucumán.</h2>
+        </div>
+        <p>Arvox Labs empezó escuchando a gente con negocios chicos. Perdían horas coordinando por mensajes lo que una buena herramienta resuelve sola. Hoy hacemos esas herramientas y las mejoramos junto a quienes las usan todos los días.</p>
       </div>
-      <div>
-        <p>Somos Santiago y Luciano. Arvox Labs empezó escuchando a gente con negocios chicos que pierden horas coordinando por mensajes lo que una buena herramienta resuelve sola.</p>
-        <p class="muted">Construimos de a poco y con quienes lo usan todos los días: cada cosa que hacemos la probamos primero en un negocio real.</p>
+      <div class="people">
+        <article class="person santiago reveal">
+          <span class="avatar" aria-hidden="true">S</span>
+          <div>
+            <h3>Santiago</h3>
+            <span class="role">Ingeniero en telecomunicaciones</span>
+          </div>
+          <span class="years">Más de 8 años de experiencia</span>
+          <p>Arma las aplicaciones por dentro y se ocupa de que anden bien todos los días. Si algo falla, es el primero en enterarse y en arreglarlo.</p>
+        </article>
+        <article class="person luciano reveal">
+          <span class="avatar" aria-hidden="true">L</span>
+          <div>
+            <h3>Luciano</h3>
+            <span class="role">Diseñador UX/UI y de producto</span>
+          </div>
+          <span class="years">Más de 5 años de experiencia</span>
+          <p>Trabajó en productos de finanzas, de e-commerce y de software de salud. Diseña cómo se ven y cómo se usan las apps para que se entiendan sin explicación.</p>
+        </article>
       </div>
+      <p class="about-close reveal">Cuando nos escribís, te responde uno de nosotros dos.</p>
     </div>
   </section>
 
   <section id="contacto">
     <div class="container">
-      <div class="contact">
+      <div class="contact reveal">
         <div>
           <h2>¿Tenés un negocio y querés probar?</h2>
           <p>Contanos qué hacés y cómo te organizás hoy. Te respondemos nosotros, no un bot.</p>
         </div>
         <div class="ways">
-          <a class="btn btn-wa" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Arvox%20Labs" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <a class="btn btn-wa glow" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Arvox%20Labs" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
           <a class="btn btn-mail" href="mailto:arvoxlabs@gmail.com">arvoxlabs@gmail.com</a>
           <span class="raw">WhatsApp: 381 652-3198</span>
         </div>
@@ -289,5 +541,58 @@ footer a { color: var(--muted); }
     </ul>
   </div>
 </footer>
+<script>
+// Things that come in once, when they first appear
+(() => {
+  const items = document.querySelectorAll(".reveal, .step");
+  if (!("IntersectionObserver" in window)) { items.forEach((el) => el.setAttribute("data-in", "")); return; }
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.setAttribute("data-in", "");
+    observer.unobserve(entry.target);
+  }), { threshold: 0.15 });
+  items.forEach((el) => observer.observe(el));
+})();
+
+// Feature tours: on a wide screen one scene stays fixed and shows the step crossing the middle of the screen
+(() => {
+  const wide = window.matchMedia("(min-width: 60rem)");
+  const tours = [...document.querySelectorAll(".tour")].map((tour) => {
+    const steps = [...tour.querySelectorAll(".step")];
+    const stage = tour.querySelector(".stage");
+    const progress = tour.querySelector(".progress");
+    const scenes = steps.map((step) => {
+      const scene = step.querySelector(".scene").cloneNode(true);
+      scene.querySelectorAll("img").forEach((img) => img.removeAttribute("loading"));
+      stage.append(scene);
+      progress.append(document.createElement("i"));
+      return scene;
+    });
+    return { steps, scenes, dots: [...progress.children], active: -1 };
+  });
+  let frame = 0;
+  const pick = () => {
+    frame = 0;
+    const middle = window.innerHeight * 0.5;
+    tours.forEach((tour) => {
+      // The step whose center is closest to the middle of the screen
+      let current = 0, best = Infinity;
+      tour.steps.forEach((step, i) => {
+        const box = step.getBoundingClientRect();
+        const distance = Math.abs(box.top + box.height / 2 - middle);
+        if (distance < best) { best = distance; current = i; }
+      });
+      if (!wide.matches) current = -1;
+      if (current === tour.active) return;
+      tour.active = current;
+      [tour.steps, tour.scenes, tour.dots].forEach((list) => list.forEach((el, i) => el.toggleAttribute("data-on", i === current)));
+    });
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(pick); };
+  pick();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+})();
+</script>
 </body>
 </html>
