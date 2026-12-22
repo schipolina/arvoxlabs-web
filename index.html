@@ -152,6 +152,9 @@ header.top.on-dark nav a.cta:hover { background: #e9e9e9; }
 @media (max-width: 560px) {
   .actions, .product-cta { flex-direction: column; }
   .actions .btn, .product-cta .btn { width: 100%; }
+  /* The hero's two buttons stay side by side, splitting the width */
+  .hero .actions { flex-direction: row; }
+  .hero .actions .btn { flex: 1 1 0; width: auto; padding: 0 1rem; }
 }
 
 /* Sections */
@@ -479,7 +482,7 @@ footer nav a.product-link { display: inline-flex; }
     <div>
       <span class="trust"><span class="live" aria-hidden="true"></span>Lo usan negocios de Tucumán todos los días</span>
       <h1>Software simple para el día a día de tu negocio.</h1>
-      <p class="lede">Hacemos aplicaciones simples que se usan desde el celular. Con ellas dejás de coordinar todo por WhatsApp y tenés tus turnos, tus clientes y tus clases en orden. Y cuando necesitás algo, nos escribís a nosotros.</p>
+      <p class="lede">Dejá las planillas y el ida y vuelta de mensajes. Nuestras apps ordenan tus reservas, tus cobros y tus números. Si necesitás algo distinto, lo hacemos a medida. Y siempre contás con atención personalizada.</p>
       <div class="actions">
         <a class="btn btn-dark" href="#productos">Ver productos</a>
         <a class="btn btn-light glow" href="#contacto">Hablemos</a>
