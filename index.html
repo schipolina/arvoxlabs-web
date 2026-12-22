@@ -247,11 +247,56 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .js .reveal[data-in] { opacity: 1; transform: none; }
 
-/* How we work */
-.how { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.how div { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.how h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-.how p { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* How we start: three steps joined by a line that draws itself, and what never changes */
+.start-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.start-line { position: absolute; left: 16.66%; right: 16.66%; top: 31px; height: 3px; border-radius: 3px; background: var(--line); }
+.start-line::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gym-accent), #b06ad8 50%, var(--turnos)); transform: scaleX(0); transform-origin: left; }
+.start-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.start-step .dot { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 4px solid transparent; background: linear-gradient(var(--ink-strong), var(--ink-strong)) padding-box, conic-gradient(from 200deg, var(--gym-accent), var(--turnos), var(--gym-accent)) border-box; color: #ffffff; font-size: 1.5rem; font-weight: 800; box-shadow: 0 0 0 8px var(--bg), 0 10px 24px rgb(61 90 254 / 18%); }
+.start-card { position: relative; overflow: hidden; width: 100%; flex: 1; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.6rem; border-radius: var(--radius); background: var(--surface); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.start-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(0 0 0 / 8%); }
+.start-card .icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--bg); color: var(--ink-strong); }
+.start-card .icon svg { width: 24px; height: 24px; }
+.start-card h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+.start-card p { color: var(--muted); }
+.start-card .chip { align-self: flex-start; margin-top: auto; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; }
+.start-step:nth-child(2) .chip { background: rgb(232 80 26 / 10%); color: #b83c0f; }
+.start-step:nth-child(3) .chip { background: #f3e9fa; color: #7a3aa6; }
+.start-step:nth-child(4) .chip { background: var(--turnos-tint); color: #2a40c9; }
+.start-card::after { content: ""; position: absolute; right: -50px; bottom: -50px; width: 140px; height: 140px; border-radius: 50%; opacity: 0.07; background: var(--glow-color); }
+.start-step:nth-child(2) { --glow-color: var(--gym-accent); }
+.start-step:nth-child(3) { --glow-color: #b06ad8; }
+.start-step:nth-child(4) { --glow-color: var(--turnos); }
+/* What never changes */
+.values-title { margin: clamp(3rem, 7vw, 4.5rem) 0 1.5rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.values { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.value { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.value .icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); color: var(--ink-strong); }
+.value .icon svg { width: 20px; height: 20px; }
+.value h4 { margin: 0.35rem 0 0; font-size: 1.05rem; font-weight: 700; color: var(--ink-strong); }
+.value p { color: var(--muted); font-size: 0.98rem; }
+/* The line draws itself and the steps come in one after the other */
+.js .start-step .dot { transform: scale(0.4); opacity: 0; transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.3s ease; }
+.js .start-step .start-card { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease; }
+.js .start-steps[data-in] .dot, .js .start-steps[data-in] .start-card { opacity: 1; transform: none; }
+.js .start-steps[data-in] .start-card:hover { transform: translateY(-4px); }
+.js .start-steps .start-line::after { transition: transform 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.1s; }
+.js .start-steps[data-in] .start-line::after { transform: none; }
+.js .start-step:nth-child(3) .dot, .js .start-step:nth-child(3) .start-card { transition-delay: 0.4s; }
+.js .start-step:nth-child(4) .dot, .js .start-step:nth-child(4) .start-card { transition-delay: 0.8s; }
+.js .start-steps[data-in] .start-card:hover { transition-delay: 0s; }
+.js .start-step:nth-child(2) .start-card { transition-delay: 0.1s; }
+@media (max-width: 860px) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .start-steps { grid-template-columns: 1fr; gap: 1.5rem; }
+  .start-line { left: 30px; right: auto; top: 32px; bottom: 32px; width: 3px; height: auto; }
+  .start-line::after { transform: scaleY(0); transform-origin: top; }
+  .start-step { flex-direction: row; align-items: flex-start; gap: 1rem; }
+  .start-step .dot { width: 56px; height: 56px; font-size: 1.3rem; margin-top: 0.25rem; }
+}
+@media (max-width: 480px) { .values { grid-template-columns: 1fr; } }
 
 /* About: who we are */
 .about-intro { display: grid; gap: 1.5rem 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; margin-bottom: 2.5rem; }
@@ -293,6 +338,7 @@ footer a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .step .scene img, .js .step .copy, .js .step .checks li, .js .tour-sticky .scene img { opacity: 1; transform: none; transition: none; }
   .js .tour-sticky .scene { transition: none; }
+  .js .start-step .dot, .js .start-step .start-card, .js .start-steps .start-line::after { opacity: 1; transform: none; transition: none; }
 }
 </style>
 </head>
@@ -506,21 +552,6 @@ footer a { color: var(--muted); }
     </div>
   </section>
 
-  <section id="como-trabajamos">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Cómo trabajamos</span>
-        <h2>Cerca, simple y en serio.</h2>
-      </div>
-      <div class="how reveal">
-        <div><h3>Atención personal</h3><p>Estamos en Tucumán. Te ayudamos a dejar todo andando y, si algo no funciona, hablás con quien lo hizo.</p></div>
-        <div><h3>Pensado para el celular</h3><p>Se instala como una app más y no necesita tiendas ni descargas. Lo usás entre un cliente y otro.</p></div>
-        <div><h3>Simple a propósito</h3><p>Tiene solo lo que hace falta y usa palabras de todos los días. Si hay que explicarlo mucho, lo rehacemos.</p></div>
-        <div><h3>Cuidamos tus datos</h3><p>Usamos conexión segura y hacemos copias de seguridad todos los días. Cada negocio ve solo lo suyo.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section id="nosotros">
     <div class="container">
       <div class="about-intro reveal">
@@ -551,6 +582,53 @@ footer a { color: var(--muted); }
         </article>
       </div>
       <p class="about-close reveal">Cuando nos escribís, te responde uno de nosotros dos.</p>
+    </div>
+  </section>
+
+  <section id="como-arrancamos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cómo arrancamos</span>
+        <h2>Arrancar es simple y no lo hacés solo.</h2>
+        <p>Así es el camino desde la primera charla hasta el día a día con la app.</p>
+      </div>
+      <ol class="start-steps">
+        <li class="start-line" aria-hidden="true"></li>
+        <li class="start-step">
+          <span class="dot" aria-hidden="true">1</span>
+          <div class="start-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
+            <h3><span class="sr-only">Paso 1: </span>Charlamos</h3>
+            <p>Nos contás cómo trabajás hoy y te mostramos la app funcionando. Así ves si es para vos antes de decidir nada.</p>
+            <span class="chip">En persona o por videollamada</span>
+          </div>
+        </li>
+        <li class="start-step">
+          <span class="dot" aria-hidden="true">2</span>
+          <div class="start-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8"/><path d="M3 21l6-6"/><path d="M14.7 6.3 17 4l3 3-2.3 2.3"/></svg></span>
+            <h3><span class="sr-only">Paso 2: </span>La dejamos lista</h3>
+            <p>Te ayudamos a cargar tus servicios, tus horarios y tu marca. Si trabajás con más gente, les enseñamos a usarla.</p>
+            <span class="chip">Arrancás con todo andando</span>
+          </div>
+        </li>
+        <li class="start-step">
+          <span class="dot" aria-hidden="true">3</span>
+          <div class="start-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span>
+            <h3><span class="sr-only">Paso 3: </span>Te acompañamos</h3>
+            <p>Si tenés una duda, nos escribís y te responde quien hizo la app. Las mejoras te llegan solas y no tenés que instalar nada.</p>
+            <span class="chip">Te respondemos por WhatsApp</span>
+          </div>
+        </li>
+      </ol>
+      <h3 class="values-title reveal">Lo que vas a encontrar siempre</h3>
+      <div class="values reveal">
+        <div class="value"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span><h4>Atención personal</h4><p>Estamos en Tucumán y siempre hablás con nosotros.</p></div>
+        <div class="value"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><h4>Pensado para el celular</h4><p>Se instala como una app y no hace falta pasar por las tiendas.</p></div>
+        <div class="value"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><h4>Simple a propósito</h4><p>Tiene solo lo que hace falta y usa palabras de todos los días.</p></div>
+        <div class="value"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h4>Cuidamos tus datos</h4><p>Usamos conexión segura y hacemos copias de seguridad todos los días.</p></div>
+      </div>
     </div>
   </section>
 
@@ -588,7 +666,7 @@ footer a { color: var(--muted); }
 <script>
 // Things that come in once, when they first appear
 (() => {
-  const items = document.querySelectorAll(".reveal, .step");
+  const items = document.querySelectorAll(".reveal, .step, .start-steps");
   if (!("IntersectionObserver" in window)) { items.forEach((el) => el.setAttribute("data-in", "")); return; }
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
