@@ -83,10 +83,10 @@ header.top.on-dark nav a.cta { background: #ffffff; color: var(--gym); }
 header.top.on-dark nav a.cta:hover { background: #e9e9e9; }
 
 /* Hero */
-.hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3rem, 8vw, 5.5rem); display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; }
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 5.5rem); display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
 .eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink); }
-.hero h1 { font-size: clamp(2.6rem, 8.5vw, 5rem); font-weight: 800; margin-top: 1rem; }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 4.25rem); font-weight: 800; margin-top: 1.1rem; }
 .hero .lede { margin-top: 1.25rem; font-size: clamp(1.1rem, 2.6vw, 1.3rem); color: var(--muted); max-width: 34rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 52px; padding: 0 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--ink-strong); }
@@ -94,11 +94,52 @@ header.top.on-dark nav a.cta:hover { background: #e9e9e9; }
 .btn-dark:hover { background: #000000; }
 .btn-light { color: var(--ink-strong); }
 .btn-light:hover { background: var(--surface); }
-.hero-mark { justify-self: center; width: min(100%, 360px); aspect-ratio: 1; }
-.hero-mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+/* Trust line over the title, with a dot that breathes */
+.trust { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.95rem 0.4rem 0.75rem; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 0 var(--line); font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+.trust .live { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #1fa45a; }
+.trust .live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1fa45a; }
+@media (prefers-reduced-motion: no-preference) { .trust .live::after { animation: breathe 2s ease-out infinite; } }
+@keyframes breathe { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.8); opacity: 0; } }
+/* Shortcuts to each product */
+.hero-products { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.25rem; }
+.hero-products a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; text-decoration: none; font-weight: 600; color: var(--ink-strong); }
+.hero-products a span { font-weight: 400; color: var(--muted); }
+.hero-products img { width: 18px; height: auto; }
+.hero-products a::after { content: "↓"; color: var(--muted); transition: transform 0.2s ease; }
+.hero-products a:hover::after { transform: translateY(3px); }
+/* Both products on screen: two phones with a glow in each product's color */
+.hero-visual { position: relative; width: min(100%, 500px); aspect-ratio: 1 / 1.02; justify-self: center; }
+.hero-visual .glow-gym, .hero-visual .glow-turnos { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; filter: blur(50px); opacity: 0.35; }
+.hero-visual .glow-gym { left: 0; bottom: 4%; background: var(--gym-accent); }
+.hero-visual .glow-turnos { right: 0; top: 2%; background: var(--turnos); }
+.hero-visual .mark { position: absolute; left: 50%; top: 50%; width: 78%; translate: -50% -50%; opacity: 0.06; }
+.hero-visual .hphone { position: absolute; width: 47%; height: auto; filter: drop-shadow(0 24px 40px rgb(0 0 0 / 25%)); }
+.hero-visual .hphone.gym { left: 6%; top: 10%; rotate: -6deg; z-index: 2; }
+.hero-visual .hphone.turnos { right: 5%; top: 2%; rotate: 5deg; z-index: 1; }
+.hero-visual .chip-float { position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem; border-radius: 16px; background: var(--surface); box-shadow: 0 12px 30px rgb(20 24 40 / 16%), 0 0 0 1px rgb(20 24 40 / 5%); font-size: 0.88rem; line-height: 1.25; white-space: nowrap; }
+.hero-visual .chip-float b { display: block; color: var(--ink-strong); }
+.hero-visual .chip-float small { display: block; color: var(--muted); font-size: 0.78rem; }
+.hero-visual .chip-float .ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; font-size: 1rem; font-weight: 800; }
+.hero-visual .chip-float.one { right: -2%; bottom: 20%; }
+.hero-visual .chip-float.one .ic { background: var(--turnos-tint); color: var(--turnos); }
+.hero-visual .chip-float.two { left: -4%; top: 4%; }
+.hero-visual .chip-float.two .ic { background: rgb(232 80 26 / 12%); }
+/* They come in when the page opens, then float slowly */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-visual .hphone, .js .hero-visual .chip-float { animation: hero-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .js .hero-visual .hphone.turnos { animation-delay: 0.15s; }
+  .js .hero-visual .chip-float.two { animation: hero-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both, float 6s ease-in-out 1.4s infinite; }
+  .js .hero-visual .chip-float.one { animation: hero-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both, float 7s ease-in-out 1.6s infinite reverse; }
+}
+@keyframes hero-in { from { opacity: 0; transform: translateY(30px); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-mark { order: -1; width: 120px; justify-self: start; }
+  .hero-visual { width: min(100%, 400px); }
+  .trust { font-size: 0.8rem; padding: 0.35rem 0.8rem 0.35rem 0.65rem; white-space: nowrap; }
+  .hero-visual .chip-float { font-size: 0.8rem; padding: 0.5rem 0.75rem; }
+  .hero-visual .chip-float.one { right: 0; }
+  .hero-visual .chip-float.two { left: 0; }
 }
 
 /* Sections */
@@ -387,16 +428,26 @@ footer nav a.product-link { display: inline-flex; }
 <main id="inicio">
   <div class="container hero">
     <div>
-      <span class="eyebrow">Software desde Tucumán</span>
+      <span class="trust"><span class="live" aria-hidden="true"></span>Lo usan negocios de Tucumán todos los días</span>
       <h1>Software simple para el día a día de tu negocio.</h1>
       <p class="lede">Hacemos aplicaciones simples que se usan desde el celular. Con ellas dejás de coordinar todo por WhatsApp y tenés tus turnos, tus clientes y tus clases en orden. Y cuando necesitás algo, nos escribís a nosotros.</p>
       <div class="actions">
         <a class="btn btn-dark" href="#productos">Ver productos</a>
         <a class="btn btn-light glow" href="#contacto">Hablemos</a>
       </div>
+      <div class="hero-products">
+        <a href="#arvox-gym"><img src="img/gym/isotipo.svg" alt="" width="63" height="59">Arvox Gym <span>para gimnasios</span></a>
+        <a href="#arvox-turnos"><img src="img/turnos/isotipo.svg" alt="" width="63" height="59">Arvox Turnos <span>para profesionales</span></a>
+      </div>
     </div>
-    <div class="hero-mark" aria-hidden="true">
-      <img src="img/isotipo.svg" alt="" width="718" height="671">
+    <div class="hero-visual" aria-hidden="true">
+      <span class="glow-gym"></span>
+      <span class="glow-turnos"></span>
+      <img class="mark" src="img/isotipo.svg" alt="" width="718" height="671">
+      <img class="hphone turnos" src="img/turnos/app/m-pagina.webp" alt="" width="560" height="1176">
+      <img class="hphone gym" src="gym/img/m-home.webp" alt="" width="560" height="1176">
+      <div class="chip-float two"><span class="ic">🔥</span><div><b>2 semanas seguidas</b><small>Arvox Gym</small></div></div>
+      <div class="chip-float one"><span class="ic">✓</span><div><b>Turno confirmado</b><small>Arvox Turnos</small></div></div>
     </div>
   </div>
 
