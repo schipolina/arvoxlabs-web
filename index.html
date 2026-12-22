@@ -148,6 +148,12 @@ header.top.on-dark nav a.cta:hover { background: #e9e9e9; }
   .hero-visual .chip-float.two { left: 0; }
 }
 
+/* On phones every button row takes the full width, one button under the other, like the contact card */
+@media (max-width: 560px) {
+  .actions, .product-cta { flex-direction: column; }
+  .actions .btn, .product-cta .btn { width: 100%; }
+}
+
 /* Sections */
 section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
 .section-head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; max-width: 40rem; }
