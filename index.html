@@ -406,8 +406,8 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
   .start-step { flex-direction: row; align-items: flex-start; gap: 1rem; }
   .start-step .dot { width: 56px; height: 56px; font-size: 1.3rem; margin-top: 0.25rem; }
 }
-/* On a small phone each one is a row: the icon on the left and the text next to it */
-@media (max-width: 480px) {
+/* On a phone each one is a row: the icon on the left and the text next to it */
+@media (max-width: 760px) {
   .values { grid-template-columns: 1fr; gap: 1.4rem; }
   .value { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 1rem; row-gap: 0.2rem; align-items: start; }
   .value .icon { grid-row: span 2; }
