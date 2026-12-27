@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidad · Arvox Labs</title>
+<meta name="description" content="Qué pasa con tus datos cuando entrás a la página de Arvox Labs o nos escribís, y dónde está la política de cada app.">
+<meta property="og:title" content="Privacidad · Arvox Labs">
+<meta property="og:description" content="Qué pasa con tus datos cuando entrás a la página de Arvox Labs o nos escribís.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arvoxlabs.com.ar/privacidad/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Arvox Labs">
+<meta property="og:image" content="https://arvoxlabs.com.ar/img/og.png">
+<link rel="canonical" href="https://arvoxlabs.com.ar/privacidad/">
+<meta name="theme-color" content="#f2f2f2">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+/* Privacy of arvoxlabs.com.ar: the home page's look (charcoal on light grey), made for reading. */
+:root {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --ink: #363636;
+  --ink-strong: #1f1f1f;
+  --muted: #616161;
+  --line: #dcdcdc;
+  --turnos: #3d5afe;
+  --turnos-tint: #e5e9ff;
+  --gym: #111111;
+  --gym-accent: #e8501a;
+  --font: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+h1, h2, h3 { margin: 0; color: var(--ink-strong); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink-strong); outline-offset: 3px; border-radius: 6px; }
+
+/* Header: the logo and the way back */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.top .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; padding-top: env(safe-area-inset-top); }
+.brand { display: inline-flex; align-items: center; }
+.brand img { display: block; height: 30px; width: auto; }
+.back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: var(--ink-strong); color: #ffffff; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+.back:hover { background: #000000; }
+.back svg { margin-right: 0.4rem; }
+
+/* Title */
+.hero { position: relative; padding-block: clamp(2.5rem, 7vw, 4.5rem) 2rem; }
+.hero::before { content: ""; position: absolute; z-index: -1; right: -8%; top: -10%; width: min(30rem, 80vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 40%, rgb(232 80 26 / 14%), transparent 55%), radial-gradient(circle at 65% 60%, rgb(61 90 254 / 14%), transparent 55%); filter: blur(20px); pointer-events: none; }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink); }
+.hero h1 { margin-top: 1rem; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 800; }
+.hero .lede { margin-top: 1.1rem; max-width: 38rem; font-size: clamp(1.1rem, 2.6vw, 1.25rem); color: var(--muted); }
+.updated { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); }
+
+/* «En pocas palabras»: a dark card with the products' gradient on top */
+.summary { position: relative; overflow: hidden; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius); background: var(--ink-strong); color: #d6d6d6; }
+.summary::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--gym-accent), #b06ad8, var(--turnos)); }
+.summary h2 { color: #ffffff; font-size: 1.3rem; font-weight: 800; }
+.summary ul { display: grid; gap: 1.4rem 2rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.summary li { display: flex; flex-direction: column; gap: 0.35rem; }
+.summary .icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.5rem; border-radius: 13px; background: rgb(255 255 255 / 8%); color: var(--c); }
+.summary .icon svg { width: 22px; height: 22px; }
+.summary li:nth-child(1) { --c: #ff8a5c; }
+.summary li:nth-child(2) { --c: #d3a6f2; }
+.summary li:nth-child(3) { --c: #9aa8ff; }
+.summary li:nth-child(4) { --c: #6fd49b; }
+.summary b { color: #ffffff; font-size: 1.02rem; }
+.summary li span:last-child { font-size: 0.95rem; color: #bdbdbd; }
+
+/* The full text */
+.text { margin-top: clamp(1.5rem, 4vw, 2.5rem); padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: var(--radius); background: var(--surface); }
+.text section { max-width: 44rem; scroll-margin-top: 5.5rem; }
+.text section + section { margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+.text h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 800; }
+.text p { margin-top: 0.85rem; color: var(--ink); }
+.text p a { color: var(--ink-strong); font-weight: 700; }
+
+/* Each app's own policy */
+.apps { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.25rem; }
+.app { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem; border-radius: 18px; border: 1px solid var(--line); }
+.app.turnos { background: linear-gradient(160deg, #f6f7ff, var(--turnos-tint)); border-color: #d3daff; }
+.app.gym { background: var(--gym); border-color: var(--gym); color: #bdbdbd; }
+.app .name { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.15rem; color: var(--ink-strong); }
+.app.gym .name { color: #ffffff; }
+.app .name img { width: 22px; height: auto; }
+.app p { margin: 0; font-size: 0.98rem; }
+.app.gym p { color: #bdbdbd; }
+.app .go { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-top: auto; padding: 0 1.1rem; border-radius: 999px; background: var(--turnos); color: #ffffff; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+.app .go:hover { background: #2a40c9; }
+.app .where { margin-top: auto; padding: 0.7rem 0.9rem; border-radius: 12px; background: #1c1c1c; color: #e9e9e9; font-size: 0.92rem; }
+
+/* A way to ask */
+.ask { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-top: clamp(1.5rem, 4vw, 2.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius); background: var(--surface); }
+.ask h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 800; }
+.ask p { margin-top: 0.4rem; color: var(--muted); }
+.ways { display: grid; gap: 0.6rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--ink-strong); }
+.btn-wa { background: #1fa45a; border-color: #1fa45a; color: #ffffff; }
+.btn-wa:hover { background: #178a4a; border-color: #178a4a; }
+.btn-mail { background: transparent; color: var(--ink-strong); }
+.btn-mail:hover { background: var(--ink-strong); color: #ffffff; }
+
+/* Footer, like the home page's bottom line */
+footer { position: relative; margin-top: clamp(2.5rem, 6vw, 4rem); background: var(--gym); color: #8a8a8a; font-size: 0.9rem; }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--gym-accent), #b06ad8, var(--turnos)); }
+footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.75rem calc(1.75rem + env(safe-area-inset-bottom)); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: #d6d6d6; text-decoration: none; }
+footer a:hover { color: #ffffff; }
+footer nav span { display: inline-flex; align-items: center; min-height: 44px; }
+footer .brand img { height: 26px; }
+
+@media (max-width: 860px) { .summary ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .apps, .ask { grid-template-columns: 1fr; }
+  /* On a phone each point is a row: the icon on the left and the text next to it */
+  .summary ul { grid-template-columns: 1fr; gap: 1.2rem; }
+  .summary li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 1rem; row-gap: 0.15rem; }
+  .summary .icon { grid-row: span 2; margin-bottom: 0; }
+  .back span { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="container">
+    <a class="brand" href="../"><img src="../img/logo-horizontal.svg" alt="Arvox Labs, ir al inicio" width="179" height="30"></a>
+    <a class="back" href="../"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>Volver<span>&nbsp;al inicio</span></a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <span class="eyebrow">Legales</span>
+    <h1>Privacidad</h1>
+    <p class="lede">Acá te contamos qué pasa con tus datos cuando entrás a esta página o nos escribís. Cada una de nuestras apps tiene además su propia política.</p>
+    <p class="updated">Última actualización: 26 de diciembre de 2026</p>
+  </div>
+
+  <section class="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title">En pocas palabras</h2>
+    <ul>
+      <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><b>Esta página no te pide datos</b><span>No tiene formularios ni cuentas y no usa cookies.</span></li>
+      <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 20 20 4"/></svg></span><b>No te seguimos</b><span>No usamos estadísticas de visitas ni publicidad.</span></li>
+      <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><b>Lo que nos escribís queda entre nosotros</b><span>Lo usamos para responderte y no se lo pasamos a nadie.</span></li>
+      <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><b>Cada app tiene su política</b><span>Te contamos dónde está la de cada una.</span></li>
+    </ul>
+  </section>
+
+  <div class="text">
+    <section id="que-datos" aria-labelledby="t1">
+      <h2 id="t1">Qué datos junta esta página</h2>
+      <p>Ninguno. La página no tiene formularios ni cuentas para crear. Tampoco usa cookies, estadísticas de visitas ni publicidad.</p>
+    </section>
+    <section id="por-detras" aria-labelledby="t2">
+      <h2 id="t2">Lo que pasa por detrás</h2>
+      <p>Para mostrarte la página, tu navegador se conecta con dos servicios. Uno es Cloudflare, que es donde está guardada la página. El otro es Google Fonts, que nos presta las letras.</p>
+      <p>Como pasa con cualquier página, esos servicios reciben datos técnicos de la conexión, como tu dirección IP y el navegador que usás. Los usan para mostrarte la página y para protegerla de ataques. Nosotros no los usamos para saber quién sos.</p>
+    </section>
+    <section id="cuando-nos-escribis" aria-labelledby="t3">
+      <h2 id="t3">Cuando nos escribís</h2>
+      <p>Si nos escribís por WhatsApp o por mail, vemos tu nombre, tu número o tu mail y lo que nos contás. Lo usamos para responderte y para seguir la charla con vos. No se lo pasamos a nadie.</p>
+    </section>
+    <section id="apps" aria-labelledby="t4">
+      <h2 id="t4">La privacidad en cada app</h2>
+      <p>Cuando usás una de nuestras apps, los datos que cargás tienen su propia política. Ahí está el detalle de qué guardamos, dónde y por cuánto tiempo.</p>
+      <div class="apps">
+        <div class="app turnos">
+          <span class="name"><img src="../img/turnos/isotipo.svg" alt="" width="63" height="59">Arvox Turnos</span>
+          <p>Para profesionales y consultorios y para quienes reservan un turno con ellos.</p>
+          <a class="go" href="https://turnos.arvoxlabs.com.ar/privacidad">Ver la política de Arvox Turnos</a>
+        </div>
+        <div class="app gym">
+          <span class="name"><img src="../img/gym/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Gym</span>
+          <p>Cada gimnasio es el responsable de los datos de sus alumnos. Nosotros hacemos la app y guardamos los datos para el gimnasio.</p>
+          <p class="where">El aviso de privacidad está en la app de tu gimnasio. Lo ves al registrarte y en «Mi perfil».</p>
+        </div>
+      </div>
+    </section>
+    <section id="derechos" aria-labelledby="t5">
+      <h2 id="t5">Tus derechos</h2>
+      <p>Podés pedirnos ver, corregir o borrar los datos tuyos que tengamos. Te respondemos en 10 días hábiles como máximo, como pide la Ley 25.326 de Protección de los Datos Personales. La Agencia de Acceso a la Información Pública es el órgano de control de esa ley.</p>
+      <p>Arvox Labs está en San Miguel de Tucumán, Argentina. Para cualquier pedido escribinos a <a href="mailto:arvoxlabs@gmail.com">arvoxlabs@gmail.com</a>.</p>
+    </section>
+  </div>
+
+  <section class="ask" aria-labelledby="ask-title">
+    <div>
+      <h2 id="ask-title">¿Te quedó alguna duda?</h2>
+      <p>Escribinos y te responde uno de nosotros, no un bot.</p>
+    </div>
+    <div class="ways">
+      <a class="btn btn-wa" href="https://wa.me/5493816523198?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20privacidad" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      <a class="btn btn-mail" href="mailto:arvoxlabs@gmail.com">arvoxlabs@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a class="brand" href="../"><img src="../img/logo-horizontal-negativo.svg" alt="Arvox Labs" width="179" height="30"></a>
+    <nav aria-label="Más páginas">
+      <a href="../">Inicio</a>
+      <a href="../gym/">Arvox Gym</a>
+      <a href="https://turnos.arvoxlabs.com.ar">Arvox Turnos</a>
+      <span>© 2026 Arvox Labs</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

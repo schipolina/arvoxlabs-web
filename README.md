@@ -9,6 +9,7 @@ Es un sitio estático, sin dependencias ni paso de compilación: se edita `index
 | `index.html` | La página completa (estilos incluidos). Fuente: Archivo, de Google Fonts. |
 | `favicon.svg` | Ícono de la pestaña (isotipo). |
 | `img/logo-horizontal.svg`, `img/logo-vertical.svg`, `img/isotipo.svg` | Logos oficiales con fondo transparente, recortados al dibujo. Originales en `Documents\arvox-labs\logos\SVGs`. |
+| `privacidad/index.html` | Privacidad de la página (`arvoxlabs.com.ar/privacidad`): qué pasa con los datos al entrar o al escribirnos, y dónde está la política de cada app. |
 | `marca/index.html` | Manual de marca (logo, versiones, colores, tipografía, elementos, tono, archivos). Se ve en `arvoxlabs.com.ar/marca`; no aparece en Google (`noindex`). |
 | `img/*-negativo.svg` | Logos en negativo (niebla y gris claro, para fondos oscuros). |
 | `img/turnos/app/` | Capturas de Arvox Turnos para la portada, con marco de notebook (`d-*`, 1400 × 875) y de celular (`m-*`, 560 × 1176), del mismo tamaño que las de Arvox Gym (`gym/img/`). Salen de los negocios de ejemplo de `create_demo_data`. |
