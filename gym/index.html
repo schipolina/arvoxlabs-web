@@ -323,7 +323,8 @@ html:not(.js) .rail { display: none; }
 .note { color: var(--muted); font-size: 0.95rem; margin-top: 1.5rem; }
 
 /* Footer: the same columns as on Arvox Turnos' page */
-footer { background: #111111; color: #a7a7a7; font-size: 0.95rem; }
+/* A faint orange beam comes in from the top, in the middle, and fades on its way down */
+footer { background: radial-gradient(ellipse 46% 100% at 50% 0, rgb(232 80 26 / 24%), rgb(232 80 26 / 8%) 48%, transparent 76%), #111111; color: #a7a7a7; font-size: 0.95rem; }
 footer a { color: #ececec; text-decoration: none; }
 footer a:hover { color: #ff8a5c; text-decoration: underline; }
 .foot-top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem 1.5rem; padding-block: 3rem 2rem; }
@@ -333,7 +334,7 @@ footer a:hover { color: #ff8a5c; text-decoration: underline; }
 .foot-col h2 { margin-bottom: 0.5rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ffffff; }
 .foot-col a, .foot-col span { display: inline-flex; align-items: center; min-height: 2.25rem; }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 1.1rem calc(1.4rem + env(safe-area-inset-bottom)); border-top: 1px solid rgb(255 255 255 / 12%); }
-@media (max-width: 860px) { .foot-top { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); } .foot-about { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .foot-top { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); } .foot-about { grid-column: 1 / -1; } footer { background: radial-gradient(ellipse 85% 60% at 50% 0, rgb(232 80 26 / 24%), rgb(232 80 26 / 8%) 48%, transparent 76%), #111111; } }
 @media (max-width: 560px) { .foot-col:last-child { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .js .stage .phone { translate: 0 0; } }
