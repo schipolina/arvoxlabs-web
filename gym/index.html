@@ -21,283 +21,410 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<script>document.documentElement.classList.add("js");</script>
 <style>
-/* Arvox Gym: black background (#111111), its logo with the orange square (#E8501A), the screenshots in orange like the logo; other colors only in «Con tu marca». */
+/* Arvox Gym: the page follows a day at the gym. It starts light in the morning and turns dark (#111111) in the evening; the orange of the logo (#E8501A) is the only accent. */
 :root {
-  --bg: #111111;
-  --surface: #1c1c1c;
-  --surface-2: #242424;
-  --ink: #e9e9e9;
-  --ink-strong: #ffffff;
-  --muted: #a7a7a7;
-  --line: #2e2e2e;
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --ink: #363636;
+  --ink-strong: #1f1f1f;
+  --muted: #616161;
+  --line: #dcdcdc;
+  --gym: #111111;
+  --gym-accent: #e8501a;
+  --gym-accent-text: #b83c0e; /* the orange, darker for small text on light backgrounds */
+  --turnos: #3d5afe;
   --font: "Archivo", "Segoe UI", system-ui, sans-serif;
   --radius: 22px;
 }
+.dark { --bg: #111111; --surface: #1c1c1c; --ink: #e9e9e9; --ink-strong: #ffffff; --muted: #a7a7a7; --line: #2e2e2e; --gym-accent-text: #ff7a47; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
-.container {
-  width: 100%; max-width: 1080px; margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right));
-}
+.container { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 h1, h2, h3 { margin: 0; color: var(--ink-strong); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--ink-strong); outline-offset: 3px; border-radius: 6px; }
 
-/* Header */
+/* Header: takes the colours of what is under it */
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
 .brand img { height: 30px; width: auto; }
-header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); }
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); transition: background-color 0.35s ease; }
 header.top .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; padding-top: env(safe-area-inset-top); }
-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border-radius: 999px; text-decoration: none; font-weight: 500; color: var(--muted); }
-nav a:hover { color: var(--ink-strong); background: var(--surface); }
-nav a.cta { background: var(--ink-strong); color: var(--bg); }
-nav a.cta:hover { background: #dcdcdc; }
-@media (max-width: 720px) { nav li:not(:last-child) { display: none; } }
+header.top .brand { display: grid; }
+header.top .brand img { grid-area: 1 / 1; transition: opacity 0.35s ease; }
+header.top:not(.dark) .logo-dark, header.top.dark .logo-light { opacity: 0; }
+header.top ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+header.top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border-radius: 999px; text-decoration: none; font-weight: 500; color: var(--muted); }
+header.top nav a:hover { color: var(--ink-strong); background: var(--surface); }
+header.top nav a.cta, header.top nav a.cta:hover { margin-left: 0.5rem; background: var(--ink-strong); color: var(--bg); font-weight: 700; }
+@media (max-width: 860px) { header.top li:not(:last-child) { display: none; } }
 
 /* Common */
-.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
-.eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink-strong); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 52px; padding: 0 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--ink-strong); }
-.btn-light { background: var(--ink-strong); color: var(--bg); }
-.btn-light:hover { background: #dcdcdc; }
-.btn-ghost { color: var(--ink-strong); border-color: rgb(255 255 255 / 45%); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 1.6rem; border-radius: 999px; font-size: 1.17rem; font-weight: 700; text-align: center; text-decoration: none; border: 1.5px solid transparent; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.btn-main { background: var(--gym-accent); color: #ffffff; }
+.btn-main:hover { background: #cf4412; }
+.btn-ghost { color: var(--ink-strong); border-color: color-mix(in srgb, var(--ink-strong) 40%, transparent); }
 .btn-ghost:hover { border-color: var(--ink-strong); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
-.section-head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.25rem; max-width: 42rem; }
-.section-head h2 { font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 800; }
-.section-head p { color: var(--muted); font-size: 1.1rem; }
-.pill { align-self: flex-start; display: inline-block; padding: 0.35rem 0.85rem; border: 1px solid rgb(255 255 255 / 35%); border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: var(--ink-strong); line-height: 1.35; }
-.pill.soon { border-style: dashed; color: var(--muted); }
+section { padding-block: clamp(4rem, 9vw, 7rem); scroll-margin-top: 4rem; }
+.section-head { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: clamp(2rem, 5vw, 3rem); max-width: 40rem; }
+.section-head h2 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); font-weight: 800; }
+.section-head p { color: var(--muted); font-size: 1.15rem; }
+
+/* Devices: the frame is drawn here, so the screenshots are only the screen */
+.laptop, .phone { display: block; background: #0a0a0a; box-shadow: 0 0 0 1px #3a3a3a, 0 24px 48px rgb(0 0 0 / 26%); overflow: hidden; }
+.laptop { padding: 1.1%; border-radius: 14px; }
+.laptop img { width: 100%; border-radius: 7px; }
+.phone { padding: 1.4%; border-radius: 30px; }
+.phone img { width: 100%; border-radius: 24px; }
 
 /* Hero */
-.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 7vw, 5rem); display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; }
-.hero h1 { font-size: clamp(2.6rem, 8.5vw, 4.8rem); font-weight: 800; margin-top: 1rem; }
-.hero .lede { margin-top: 1.25rem; font-size: clamp(1.1rem, 2.6vw, 1.3rem); color: var(--muted); max-width: 34rem; }
-.hero .pill { margin-top: 1.5rem; }
-.hero-shot { justify-self: center; width: min(100%, 300px); }
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-shot { width: min(72%, 280px); }
+.hero { position: relative; overflow: hidden; margin-top: calc(-4.25rem - env(safe-area-inset-top)); padding-top: calc(4.25rem + env(safe-area-inset-top)); /* it goes under the header */ background: var(--bg); color: var(--ink); }
+.hero::before { content: ""; position: absolute; right: -10%; bottom: -45%; width: 75%; aspect-ratio: 1.4; border-radius: 50%; background: var(--gym-accent); opacity: 0.32; filter: blur(110px); }
+.hero .container { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem); }
+.hero h1 { font-size: clamp(2.7rem, 6.2vw, 4.7rem); font-weight: 800; }
+.hero .lede { margin-top: 1.4rem; font-size: clamp(1.1rem, 2.4vw, 1.25rem); color: #bdbdbd; max-width: 32rem; }
+.facts { margin-top: 1.25rem; color: var(--muted); font-size: 0.98rem; }
+.hero-visual { position: relative; padding-bottom: 12%; }
+.hero-visual .laptop { width: 118%; }
+.hero-visual .phone { position: absolute; left: -4%; bottom: 0; width: 31%; }
+@media (max-width: 860px) {
+  .hero .container { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual .laptop { width: 112%; margin-left: 6%; }
+  .hero-visual .phone { left: 0; }
+  .phone { border-radius: 22px; }
+  .phone img { border-radius: 17px; }
+  .actions .btn { flex: 1 1 100%; }
 }
 
-/* Roles: text and screens, alternating */
-.role { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-block: 2.5rem; border-top: 1px solid var(--line); }
-.role:first-of-type { border-top: 0; }
-.role h3 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 800; margin-top: 0.75rem; }
-.role p.desc { margin-top: 0.85rem; color: var(--muted); font-size: 1.1rem; }
-.role ul { margin: 1.25rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-.role li { display: flex; gap: 0.6rem; }
-.role li::before { content: ""; flex-shrink: 0; width: 0.45rem; height: 0.45rem; margin-top: 0.6rem; border-radius: 50%; background: var(--ink-strong); opacity: 0.6; }
-.role li b { color: var(--ink-strong); }
-.shots { display: flex; gap: 1rem; justify-content: center; align-items: flex-end; }
-.shots .phone { width: min(46%, 230px); }
-.shots .laptop { width: 100%; }
-.role.flip .shots { order: -1; }
-@media (max-width: 760px) {
-  .role { grid-template-columns: 1fr; }
-  .role.flip .shots { order: 0; }
+/* A day at the gym. The band turns dark when the evening steps come in */
+.day { background: var(--bg); color: var(--ink); transition: background-color 0.7s ease; }
+.day h2, .day h3, .day p, .day li { transition: color 0.7s ease; }
+.step { display: flex; flex-direction: column; gap: 1.5rem; }
+.step + .step { margin-top: 4.5rem; }
+.step .when { display: flex; align-items: baseline; gap: 0.75rem; }
+.step time, .step .moment { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--gym-accent-text); }
+.step .who { color: var(--muted); font-weight: 500; }
+.step h3 { margin-top: 0.6rem; font-size: clamp(1.8rem, 4.4vw, 2.5rem); font-weight: 800; }
+.step .desc { margin-top: 0.9rem; font-size: 1.1rem; color: var(--muted); }
+.checks { display: flex; flex-direction: column; gap: 0.65rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.checks li { position: relative; padding-left: 2rem; }
+.checks li::before { content: ""; position: absolute; left: 0.2rem; top: 0.42rem; width: 0.95rem; height: 0.5rem; border: solid var(--gym-accent); border-width: 0 0 2.5px 2.5px; rotate: -45deg; }
+.scene { position: relative; width: 100%; aspect-ratio: 1.24; }
+.scene .laptop { position: absolute; left: 0; top: 4%; width: 94%; }
+.scene .phone { position: absolute; right: 0; bottom: 0; width: 28%; }
+.scene.solo .laptop { top: 9%; width: 100%; }
+.scene.phones .phone { width: 33%; bottom: auto; right: auto; top: 13%; left: 0; }
+.scene.phones .phone:nth-child(2) { left: 33.5%; top: 3%; }
+.scene.phones .phone:nth-child(3) { left: 67%; }
+.stage-wrap { display: none; }
+@media (min-width: 60rem) {
+  .js .tour { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 4rem; }
+  .js .stage-wrap { order: 2; position: sticky; top: 4.25rem; height: calc(100vh - 4.25rem); display: grid; place-items: center; }
+  .js .stage { position: relative; width: min(100%, calc((100vh - 8rem) * 1.24)); aspect-ratio: 1.24; }
+  .js .stage .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s 0.45s; }
+  .js .stage .scene[data-on] { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+  .js .stage .phone { translate: 0 28px; transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .js .stage .scene[data-on] .phone { translate: 0 0; }
+  .js .step > .scene { display: none; }
+  .js .step { min-height: 82vh; justify-content: center; }
+  .js .step + .step { margin-top: 0; }
+  .js .step .copy { opacity: 0.25; transition: opacity 0.4s ease; }
+  .js .step[data-on] .copy { opacity: 1; }
 }
 
-/* Proof */
-.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.stat { background: var(--surface); border-radius: var(--radius); padding: 1.6rem; }
-.stat strong { display: block; font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 800; color: var(--ink-strong); letter-spacing: -0.03em; line-height: 1.1; }
-.stat span { display: block; margin-top: 0.5rem; color: var(--muted); }
+/* What each person can do */
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.role { background: var(--surface); border-radius: var(--radius); padding: clamp(1.5rem, 3.5vw, 2.25rem); }
+.role h3 { font-size: 1.7rem; font-weight: 800; }
+.role dl { margin: 1.25rem 0 0; }
+.role dl div { padding-block: 0.9rem; border-top: 1px solid var(--line); }
+.role dl div:last-child { padding-bottom: 0; }
+.role dt { font-weight: 700; color: var(--ink-strong); }
+.role dd { margin: 0.15rem 0 0; color: var(--muted); }
+@media (max-width: 760px) { .roles { grid-template-columns: minmax(0, 1fr); } }
 
-/* Brand */
-.brands { display: flex; gap: clamp(0.5rem, 2vw, 1.25rem); justify-content: center; margin-top: 0.5rem; }
-.brands img { width: min(31%, 230px); }
+/* Your brand: pick a colour and the phone changes with it */
+.brand-box { --pick: #e8501a; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem; align-items: center; overflow: hidden; border-radius: calc(var(--radius) + 6px); padding: clamp(1.75rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) 0; background: color-mix(in srgb, var(--pick) 16%, #ffffff); transition: background-color 0.4s ease; }
+.brand-box:has([value="green"]:checked) { --pick: #a6ce38; }
+.brand-box:has([value="blue"]:checked) { --pick: #2f6bff; }
+.brand-box:has([value="violet"]:checked) { --pick: #8b3fe0; }
+.brand-box .text { padding-bottom: clamp(1.75rem, 5vw, 4rem); }
+.brand-box h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 800; }
+.brand-box p { margin-top: 1rem; font-size: 1.15rem; max-width: 30rem; }
+.colors { margin: 2rem 0 0; padding: 0; border: 0; }
+.colors legend { padding: 0; margin-bottom: 0.75rem; font-weight: 700; color: var(--ink-strong); }
+.colors .row { display: flex; gap: 0.75rem; }
+.colors label { position: relative; width: 52px; height: 52px; border-radius: 50%; background: var(--c); cursor: pointer; }
+.colors label:has(:checked) { box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--ink-strong); }
+.colors label:has(:focus-visible) { outline: 3px solid var(--ink-strong); outline-offset: 8px; }
+.colors input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.brand-phone { justify-self: center; width: min(100%, 320px); aspect-ratio: 0.62; }
+.brand-phone .phone { position: relative; border-radius: 40px; padding: 9px; }
+.brand-phone .phone img { border-radius: 32px; }
+.brand-phone .phone img + img { position: absolute; left: 9px; top: 9px; width: calc(100% - 18px); opacity: 0; transition: opacity 0.35s ease; }
+.brand-box:has([value="green"]:checked) .is-green, .brand-box:has([value="blue"]:checked) .is-blue, .brand-box:has([value="violet"]:checked) .is-violet { opacity: 1 !important; }
+@media (max-width: 760px) { .brand-box { grid-template-columns: minmax(0, 1fr); gap: 0; } .brand-phone { width: min(80%, 280px); } }
 
-/* Coming soon */
-.soon-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.card { background: var(--surface); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.25rem); display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
-.card h3 { font-size: clamp(1.5rem, 4vw, 1.9rem); font-weight: 800; }
-.card p { color: var(--muted); }
-.card .laptop { margin-top: 0.5rem; }
-
-/* Steps */
-.steps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: step; }
-.steps div { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.steps div::before { counter-increment: step; content: counter(step); font-size: 2.4rem; font-weight: 800; color: var(--ink-strong); line-height: 1; }
-.steps h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
-.steps p { color: var(--muted); }
+/* How we start, and what comes next */
+.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; counter-reset: start; }
+.start li { counter-increment: start; padding-top: 1.5rem; border-top: 3px solid var(--gym-accent); }
+.start li::before { content: counter(start); font-size: 2.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--ink-strong); }
+.start h3 { margin-top: 0.75rem; font-size: 1.45rem; font-weight: 800; }
+.start p { margin-top: 0.6rem; color: var(--muted); }
+.next { display: grid; grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: clamp(3.5rem, 8vw, 6rem); padding: clamp(1.5rem, 4vw, 2.5rem); border: 1.5px dashed #b5b5b5; border-radius: var(--radius); }
+.next h2 { font-size: 1.7rem; font-weight: 800; }
+.next h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+.next p { margin-top: 0.5rem; color: var(--muted); }
+@media (max-width: 760px) { .start, .next { grid-template-columns: minmax(0, 1fr); } }
 
 /* Contact */
-.contact { background: var(--ink-strong); color: var(--bg); border-radius: calc(var(--radius) + 6px); padding: clamp(2rem, 6vw, 3.5rem); display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; }
-.contact h2 { color: var(--bg); font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 800; }
-.contact p { color: #4a4a4a; margin-top: 0.75rem; font-size: 1.1rem; }
+#marca, #arrancar, #contacto { padding-top: 0; scroll-margin-top: 6rem; }
+.contact { position: relative; overflow: hidden; background: var(--bg); color: var(--ink); border-radius: calc(var(--radius) + 6px); padding: clamp(2rem, 6vw, 4.5rem); display: grid; gap: 2rem 3rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; }
+.contact::before { content: ""; position: absolute; right: -15%; bottom: -80%; width: 65%; aspect-ratio: 1.3; border-radius: 50%; background: var(--gym-accent); opacity: 0.35; filter: blur(90px); }
+.contact > * { position: relative; }
+.contact h2 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); font-weight: 800; }
+.contact p { color: #bdbdbd; margin-top: 1rem; font-size: 1.15rem; }
 .contact .ways { display: flex; flex-direction: column; gap: 0.75rem; }
-.contact .btn { width: 100%; }
-.contact .btn-wa { background: var(--bg); color: #ffffff; border-color: var(--bg); }
-.contact .btn-wa:hover { background: #000000; }
-.contact .btn-mail { color: var(--bg); border-color: rgb(0 0 0 / 35%); }
-.contact .btn-mail:hover { border-color: var(--bg); }
-.contact .raw { text-align: center; font-size: 0.9rem; color: #616161; user-select: all; }
-@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+.contact .raw { text-align: center; font-size: 0.95rem; color: #c9c9c9; }
+@media (max-width: 760px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+.note { color: var(--muted); font-size: 0.95rem; margin-top: 1.5rem; }
 
-.note { color: var(--muted); font-size: 0.92rem; margin-top: 1.25rem; }
-footer { padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom)); }
-footer .container { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; color: var(--muted); font-size: 0.92rem; }
-footer .brand img { height: 24px; }
-footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
-footer a { color: var(--muted); }
+/* Footer: dark, with a thin line in both products' colors on top */
+footer { position: relative; overflow: hidden; margin-top: clamp(2rem, 6vw, 4rem); background: var(--gym); color: #a7a7a7; font-size: 0.95rem; }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--gym-accent), #b06ad8, var(--turnos)); }
+footer .mark { position: absolute; right: -6%; bottom: -22%; width: min(46vw, 420px); opacity: 0.05; pointer-events: none; }
+footer a { color: #d6d6d6; text-decoration: none; transition: color 0.2s ease; }
+footer a:hover { color: #ffffff; }
+/* Links inside the footer's <nav> are plain text, not the header's pills */
+footer nav a { display: inline; min-height: 0; padding: 0; border-radius: 0; font-weight: 400; color: #d6d6d6; }
+footer nav a:hover { background: none; color: #ffffff; }
+footer nav a.product-link { display: inline-flex; }
+.foot-col.reach a { white-space: nowrap; }
+.foot-top { position: relative; display: grid; gap: 2.5rem 2rem; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); padding-block: clamp(3rem, 7vw, 4.5rem) 2.5rem; }
+.foot-about { display: flex; flex-direction: column; gap: 1.1rem; max-width: 22rem; }
+.foot-about .brand img { height: 30px; }
+.foot-about p { color: #a7a7a7; }
+.social { display: flex; gap: 0.6rem; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #333333; color: #d6d6d6; transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+.social a:hover { border-color: #ffffff; background: #1c1c1c; color: #ffffff; }
+.social svg { width: 20px; height: 20px; }
+.foot-col { display: flex; flex-direction: column; gap: 0.7rem; }
+.foot-col h2 { margin-bottom: 0.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ffffff; }
+.foot-col .product-link { display: inline-flex; align-items: center; gap: 0.5rem; }
+.foot-col .product-link img { width: 16px; height: auto; }
+.foot-bottom { position: relative; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid #262626; font-size: 0.88rem; color: #8a8a8a; }
+.foot-bottom a, .foot-bottom nav a { color: #8a8a8a; }
+.foot-bottom nav { display: flex; gap: 1.25rem; }
+@media (max-width: 860px) { .foot-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot-about { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-col.reach { grid-column: 1 / -1; } footer .mark { width: 70vw; bottom: -8%; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } .js .stage .phone { translate: 0 0; } }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top dark">
   <div class="container">
     <a class="brand" href="./">
-      <img src="../img/gym/logo-horizontal-negativo.svg" alt="Arvox Gym" width="173" height="30">
+      <img class="logo-light" src="../img/gym/logo-horizontal.svg" alt="Arvox Gym" width="173" height="30">
+      <img class="logo-dark" src="../img/gym/logo-horizontal-negativo.svg" alt="" width="173" height="30">
     </a>
     <nav aria-label="Secciones">
       <ul>
         <li><a href="#como-funciona">Cómo funciona</a></li>
-        <li><a href="#proximamente">Próximamente</a></li>
+        <li><a href="#que-incluye">Qué incluye</a></li>
+        <li><a href="#marca">Tu marca</a></li>
         <li><a href="#arrancar">Cómo arrancamos</a></li>
-        <li><a class="cta" href="#contacto">Pedí una demo</a></li>
+        <li><a class="cta" href="https://demo.arvoxlabs.com.ar/">Probar la demo</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="inicio">
-  <div class="container hero">
-    <div>
-      <span class="eyebrow">Arvox Gym</span>
-      <h1>Todo tu gimnasio en una sola app.</h1>
-      <p class="lede">Los alumnos reservan y ven su plan y su rutina desde el celular. El mostrador cobra y cierra la caja. Los profes planifican. Y vos ves los números del mes. Todo con la marca de tu gimnasio.</p>
-      <div class="actions">
-        <a class="btn btn-light" href="#contacto">Pedí una demo</a>
-        <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+  <div class="hero dark">
+    <div class="container">
+      <div>
+        <h1>Todo tu gimnasio en una sola app.</h1>
+        <p class="lede">Los alumnos reservan desde el celular. El mostrador cobra y cierra la caja. Los profes planifican. Y vos ves los números del mes.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://demo.arvoxlabs.com.ar/">Probar la demo</a>
+          <a class="btn btn-ghost" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20ver%20Arvox%20Gym%20para%20mi%20gimnasio" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        </div>
+        <p class="facts">La demo es gratis y no pide tarjeta. Entrás a un gimnasio de ejemplo que es tuyo por 48 horas.</p>
+      </div>
+      <div class="hero-visual">
+        <span class="laptop"><img src="img/app/d-money-dark.webp" alt="El dashboard del gimnasio con los ingresos y los gastos" width="1600" height="1000"></span>
+        <span class="phone"><img src="img/app/m-home.webp" alt="El inicio del alumno con su próximo turno y la rutina que le toca" width="780" height="1688"></span>
       </div>
     </div>
-    <img class="hero-shot" src="img/m-home.webp" alt="Inicio de la app del alumno: su próximo turno y la rutina que le toca" width="560" height="1176">
   </div>
 
-  <section id="como-funciona">
+  <section id="como-funciona" class="day">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Cómo funciona</span>
-        <h2>Cada uno tiene su parte.</h2>
-        <p>La misma app para el alumno, el mostrador, los profes y vos. Cada uno ve lo suyo.</p>
+        <h2>Así es un día con Arvox Gym.</h2>
+        <p>Desde el primer turno hasta que cerrás la caja, cada uno usa la app para lo suyo.</p>
       </div>
-
-      <div class="role">
-        <div>
-          <span class="eyebrow">Alumnos</span>
-          <h3>Lo resuelven desde el celular.</h3>
-          <p class="desc">No hace falta mandar mensajes para reservar ni para preguntar cuántas clases les quedan.</p>
-          <ul>
-            <li><span><b>Reservan su turno</b> en segundos y ven cuántos lugares quedan en cada horario. Si cancelan a tiempo, recuperan la clase.</span></li>
-            <li><span><b>Su plan.</b> Ven cuántas clases les quedan y cuándo vence.</span></li>
-            <li><span><b>Pagan por transferencia.</b> Transfieren desde su banco y suben el comprobante. La app encuentra la transferencia en tu cuenta y les carga las clases.</span></li>
-            <li><span><b>Su rutina del día.</b> Ven la que les cargó el profe y marcan cada clase hecha.</span></li>
-            <li><span><b>Racha y ranking.</b> Ven su racha y su puesto en el ranking del mes, y eso los motiva a volver.</span></li>
-            <li><span><b>Avisos al celular.</b> Les llega un aviso si se cancela su turno, antes de cada clase y cuando se vence su plan.</span></li>
-            <li><span><b>Su progreso.</b> Anotan sus pesos en clase, ven su gráfico y la app les reconoce cada récord.</span></li>
-          </ul>
-        </div>
-        <div class="shots">
-          <img class="phone" src="img/m-book.webp" alt="Reservar un turno eligiendo el horario" width="560" height="1176" loading="lazy">
-          <img class="phone" src="img/m-training.webp" alt="La rutina del día, por bloques" width="560" height="1176" loading="lazy">
-        </div>
-      </div>
-
-      <div class="role flip">
-        <div>
-          <span class="eyebrow">Mostrador</span>
-          <h3>La caja del día sin planillas.</h3>
-          <p class="desc">Vender un plan carga las clases del alumno y el cobro en la caja al mismo tiempo.</p>
-          <ul>
-            <li><span><b>Cobros en partes.</b> Se puede cobrar una parte en efectivo y otra por transferencia, y queda anotado quién debe.</span></li>
-            <li><span><b>Al cerrar la caja</b> ves lo esperado, lo contado y la diferencia.</span></li>
-            <li><span><b>Nada se borra.</b> Para anular un cobro hay que poner el motivo. Queda guardado quién lo anuló y cuándo.</span></li>
-            <li><span><b>Transferencias de los alumnos.</b> Si la app no puede confirmar una sola, el mostrador mira el comprobante y la valida o la rechaza.</span></li>
-            <li><span><b>Se usa desde la compu o el celular.</b></span></li>
-          </ul>
-        </div>
-        <div class="shots">
-          <img class="laptop" src="img/d-cash.webp" alt="La caja del día: ingresos, gastos y control de efectivo y transferencias" width="1400" height="875" loading="lazy">
-        </div>
-      </div>
-
-      <div class="role">
-        <div>
-          <span class="eyebrow">Profes</span>
-          <h3>Planifican en minutos.</h3>
-          <p class="desc">Arman la planificación con rutinas modelo y el alumno la ve al instante en su celular.</p>
-          <ul>
-            <li><span><b>Para renovar.</b> Ven quién terminó su planificación y quién no tiene una.</span></li>
-            <li><span><b>Rutinas modelo.</b> Arman la planificación juntando rutinas y no empiezan de cero.</span></li>
-            <li><span><b>Quién viene hoy.</b> Ven quién viene a cada turno junto con su objetivo y sus lesiones.</span></li>
-            <li><span><b>Con qué peso trabaja cada alumno.</b> Ven su progreso en la ficha y el peso de la última vez cuando arman la planificación.</span></li>
-          </ul>
-        </div>
-        <div class="shots">
-          <img class="laptop" src="img/d-programs.webp" alt="Planificaciones para renovar y alumnos sin planificación" width="1400" height="875" loading="lazy">
-        </div>
-      </div>
-
-      <div class="role flip">
-        <div>
-          <span class="eyebrow">Vos</span>
-          <h3>El negocio de un vistazo.</h3>
-          <p class="desc">No hace falta armar planillas a fin de mes.</p>
-          <ul>
-            <li><span><b>Dashboard del mes.</b> Muestra los ingresos por plan y forma de pago, los gastos por categoría y el resultado, y lo compara con el mes anterior.</span></li>
-            <li><span><b>Informe semanal y mensual.</b> Cada semana ves las cuotas, las renovaciones y las alertas. Al terminar el mes ves cómo cerró y un resumen de la asistencia a los turnos.</span></li>
-            <li><span><b>Avisos a tus alumnos.</b> Mandás feriados, cambios de horario y promociones al celular de todos o de un grupo.</span></li>
-          </ul>
-        </div>
-        <div class="shots">
-          <img class="laptop" src="img/d-dashboard-money.webp" alt="Dashboard con ingresos, gastos y resultado del mes" width="1400" height="875" loading="lazy">
+      <div class="tour">
+        <div class="stage-wrap" aria-hidden="true"><div class="stage"></div></div>
+        <div class="steps">
+        <article class="step">
+          <div class="scene"><span class="laptop"><img src="img/app/d-slots.webp" alt="Los turnos de la semana y cuántos alumnos hay en cada uno" width="1600" height="1000" loading="lazy"></span><span class="phone"><img src="img/app/m-book.webp" alt="El alumno elige día y horario" width="780" height="1688" loading="lazy"></span></div>
+          <div class="copy">
+            <p class="when"><time datetime="07:00">07:00</time> <span class="who">Alumnos</span></p>
+            <h3>Reservan su turno desde el celular.</h3>
+            <p class="desc">Ven los horarios de la semana y eligen el suyo. No hace falta que te manden un mensaje.</p>
+            <ul class="checks">
+              <li>Cada reserva descuenta una clase de su plan</li>
+              <li>Si cancelan a tiempo recuperan la clase</li>
+              <li>Les llega un aviso antes de cada clase</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step">
+          <div class="scene"><span class="laptop"><img src="img/app/d-sell.webp" alt="Venta de un plan de 12 clases" width="1600" height="1000" loading="lazy"></span><span class="phone"><img src="img/app/m-plan.webp" alt="El alumno ve cuántas clases le quedan" width="780" height="1688" loading="lazy"></span></div>
+          <div class="copy">
+            <p class="when"><time datetime="10:00">10:00</time> <span class="who">Mostrador</span></p>
+            <h3>Vendés un plan y la caja se anota sola.</h3>
+            <p class="desc">Con la misma venta se cargan las clases del alumno y el cobro del día.</p>
+            <ul class="checks">
+              <li>Podés cobrar una parte en efectivo y otra por transferencia</li>
+              <li>Si el alumno paga menos, queda anotado lo que debe</li>
+              <li>Funciona en la compu y en el celular</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step">
+          <div class="scene"><span class="laptop"><img src="img/app/d-programs.webp" alt="Las planificaciones que hay que renovar" width="1600" height="1000" loading="lazy"></span><span class="phone"><img src="img/app/m-home.webp" alt="El alumno ve qué rutina le toca" width="780" height="1688" loading="lazy"></span></div>
+          <div class="copy">
+            <p class="when"><time datetime="16:00">16:00</time> <span class="who">Profes</span></p>
+            <h3>Arman una planificación en minutos.</h3>
+            <p class="desc">La arman con rutinas modelo y el alumno la ve al instante en su celular.</p>
+            <ul class="checks">
+              <li>Ven quién terminó su planificación y quién no tiene una</li>
+              <li>Saben quién viene a cada turno y qué lesiones tiene</li>
+              <li>Ven con qué peso trabajó cada alumno la última vez</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step" data-night>
+          <div class="scene phones"><span class="phone"><img src="img/app/m-progress-dark.webp" alt="El progreso del alumno en peso muerto" width="780" height="1688" loading="lazy"></span><span class="phone"><img src="img/app/m-training-dark.webp" alt="La rutina del día" width="780" height="1688" loading="lazy"></span><span class="phone"><img src="img/app/m-ranking-dark.webp" alt="El ranking del mes" width="780" height="1688" loading="lazy"></span></div>
+          <div class="copy">
+            <p class="when"><time datetime="19:00">19:00</time> <span class="who">Alumnos</span></p>
+            <h3>Llegan y ya saben qué les toca.</h3>
+            <p class="desc">Abren la rutina del día y anotan el peso de cada ejercicio.</p>
+            <ul class="checks">
+              <li>Ven su progreso en un gráfico</li>
+              <li>La app les reconoce cada récord</li>
+              <li>Hay un ranking del mes que los motiva a volver</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step" data-night>
+          <div class="scene"><span class="laptop"><img src="img/app/d-cash-dark.webp" alt="La caja del día con sus ingresos y sus gastos" width="1600" height="1000" loading="lazy"></span><span class="phone"><img src="img/app/m-close.webp" alt="El cierre de la caja con lo contado y lo esperado" width="780" height="1688" loading="lazy"></span></div>
+          <div class="copy">
+            <p class="when"><time datetime="21:00">21:00</time> <span class="who">Mostrador</span></p>
+            <h3>Cerrás la caja y ves si falta plata.</h3>
+            <p class="desc">Contás el efectivo y la app lo compara con lo que tendría que haber.</p>
+            <ul class="checks">
+              <li>Ves lo esperado, lo contado y la diferencia</li>
+              <li>Para anular un cobro hay que poner el motivo</li>
+              <li>Queda guardado quién lo anuló y cuándo</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step" data-night>
+          <div class="scene solo"><span class="laptop"><img src="img/app/d-money-dark.webp" alt="Los ingresos y los gastos de los últimos seis meses" width="1600" height="1000" loading="lazy"></span></div>
+          <div class="copy">
+            <p class="when"><span class="moment">Fin de mes</span> <span class="who">Vos</span></p>
+            <h3>Ves cómo te fue sin armar planillas.</h3>
+            <p class="desc">El dashboard muestra los ingresos, los gastos y el resultado del mes.</p>
+            <ul class="checks">
+              <li>Lo compara con el mes anterior</li>
+              <li>Ves cuánto entró por cada plan</li>
+              <li>Cada semana tenés un informe con las cuotas y las renovaciones</li>
+            </ul>
+          </div>
+        </article>
         </div>
       </div>
     </div>
   </section>
 
+  <section id="que-incluye">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cada uno entra y ve lo suyo.</h2>
+        <p>Es la misma app para todos. Esto es lo demás que puede hacer cada uno.</p>
+      </div>
+      <div class="roles">
+        <article class="role">
+          <h3>Alumnos</h3>
+          <dl>
+            <div><dt>Su plan</dt><dd>Ven cuántas clases les quedan y cuándo vence.</dd></div>
+            <div><dt>Pago por transferencia</dt><dd>Transfieren desde su banco y suben el comprobante. La app encuentra la transferencia en tu cuenta y les carga las clases.</dd></div>
+            <div><dt>Lugares disponibles</dt><dd>Ven cuántos lugares quedan en cada horario.</dd></div>
+            <div><dt>Avisos al celular</dt><dd>Les avisa si se cancela su turno y cuando se vence su plan.</dd></div>
+          </dl>
+        </article>
+        <article class="role">
+          <h3>Mostrador</h3>
+          <dl>
+            <div><dt>Transferencias</dt><dd>Si la app no puede confirmar una sola, el mostrador mira el comprobante y la valida o la rechaza.</dd></div>
+            <div><dt>Saldos</dt><dd>Ven quién debe y cuánto, y lo cobran desde la caja.</dd></div>
+            <div><dt>Alumnos</dt><dd>Dan de alta alumnos y pueden reservar o cancelar un turno por ellos.</dd></div>
+          </dl>
+        </article>
+        <article class="role">
+          <h3>Profes</h3>
+          <dl>
+            <div><dt>Rutinas modelo</dt><dd>Juntan rutinas que ya tienen armadas y no empiezan de cero.</dd></div>
+            <div><dt>Quién viene hoy</dt><dd>Ven a los alumnos de cada turno con su objetivo y sus lesiones.</dd></div>
+            <div><dt>Progreso</dt><dd>En la ficha de cada alumno ven cómo viene con sus pesos.</dd></div>
+          </dl>
+        </article>
+        <article class="role">
+          <h3>Vos</h3>
+          <dl>
+            <div><dt>Lo que hay para hacer hoy</dt><dd>Apenas entrás ves las planificaciones para renovar, los gastos que vencen y las cajas sin cerrar.</dd></div>
+            <div><dt>Informe semanal y mensual</dt><dd>Ves las cuotas, las renovaciones y las alertas. Al terminar el mes ves cómo cerró y cómo fue la asistencia.</dd></div>
+            <div><dt>Avisos a tus alumnos</dt><dd>Mandás feriados, cambios de horario y promociones a todos o a un grupo.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="marca">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Con tu marca</span>
-        <h2>Tus alumnos ven tu gimnasio.</h2>
-        <p>La app lleva tu logo, tus colores y tu ícono en el celular. Se instala desde el navegador y no hace falta pasar por las tiendas.</p>
-      </div>
-      <div class="brands">
-        <img src="img/m-brand-orange.webp" alt="La app en naranja" width="560" height="1176" loading="lazy">
-        <img src="img/m-brand-green.webp" alt="La misma app en verde" width="560" height="1176" loading="lazy">
-        <img src="img/m-brand-blue.webp" alt="La misma app en azul" width="560" height="1176" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section id="proximamente">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Próximamente</span>
-        <h2>Lo que estamos sumando.</h2>
-      </div>
-      <div class="soon-grid">
-        <article class="card">
-          <span class="pill soon">Próximamente</span>
-          <h3>Pagar con Mercado Pago</h3>
-          <p>Además de pagar por transferencia, el alumno va a poder pagar su plan con tarjeta o con dinero en cuenta. Las clases se cargan solas cuando se aprueba el pago y la plata va directo a tu cuenta.</p>
-        </article>
-        <article class="card">
-          <span class="pill soon">Próximamente</span>
-          <h3>Para gimnasios de pase libre</h3>
-          <p>Es para gimnasios sin turnos ni créditos. El alumno ve si tiene la cuota al día y entra con un QR. En el mostrador ves quién entra y si está al día.</p>
-          <img class="laptop" src="img/d-ingresos.webp" alt="Diseño de la pantalla de ingresos del mostrador" width="1400" height="875" loading="lazy">
-        </article>
+      <div class="brand-box">
+        <div class="text">
+          <h2>Tus alumnos ven tu gimnasio.</h2>
+          <p>La app lleva tu logo, tus colores y tu ícono en el celular. Se instala desde el navegador y no hace falta pasar por las tiendas.</p>
+          <fieldset class="colors">
+            <legend>Probá con otro color</legend>
+            <div class="row">
+              <label style="--c: #e8501a"><input type="radio" name="color" value="orange" aria-label="Naranja" checked></label>
+              <label style="--c: #a6ce38"><input type="radio" name="color" value="green" aria-label="Verde"></label>
+              <label style="--c: #2f6bff"><input type="radio" name="color" value="blue" aria-label="Azul"></label>
+              <label style="--c: #8b3fe0"><input type="radio" name="color" value="violet" aria-label="Violeta"></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="brand-phone">
+          <span class="phone">
+            <img src="img/app/m-home.webp" alt="La app del alumno con el color del gimnasio" width="780" height="1688" loading="lazy">
+            <img class="is-green" src="img/app/m-brand-green.webp" alt="" width="780" height="1688" loading="lazy">
+            <img class="is-blue" src="img/app/m-brand-blue.webp" alt="" width="780" height="1688" loading="lazy">
+            <img class="is-violet" src="img/app/m-brand-violet.webp" alt="" width="780" height="1688" loading="lazy">
+          </span>
+        </div>
       </div>
     </div>
   </section>
@@ -305,29 +432,33 @@ footer a { color: var(--muted); }
   <section id="arrancar">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Cómo arrancamos</span>
         <h2>Nosotros la dejamos lista.</h2>
       </div>
-      <div class="steps">
-        <div><h3>Configuramos</h3><p>Cargamos tus planes y precios, tus horarios con sus cupos, tu marca y tus rutinas. Así los profes planifican desde el primer día.</p></div>
-        <div><h3>Arrancan</h3><p>Los alumnos se registran solos desde el celular. Capacitamos al mostrador y a los profes.</p></div>
-        <div><h3>Te acompañamos</h3><p>Te damos soporte directo por WhatsApp y hablás con quienes la hicimos. Las mejoras de la app te llegan sin costo extra.</p></div>
+      <ol class="start">
+        <li><h3>Configuramos</h3><p>Cargamos tus planes y precios, tus horarios con sus cupos, tu marca y tus rutinas. Así los profes planifican desde el primer día.</p></li>
+        <li><h3>Arrancan</h3><p>Los alumnos se registran solos desde el celular. Capacitamos al mostrador y a los profes.</p></li>
+        <li><h3>Te acompañamos</h3><p>Te damos soporte directo por WhatsApp y hablás con quienes la hicimos. Las mejoras de la app te llegan sin costo extra.</p></li>
+      </ol>
+      <div class="next">
+        <h2>Lo que estamos sumando</h2>
+        <div><h3>Pagar con Mercado Pago</h3><p>El alumno va a poder pagar su plan con tarjeta o con dinero en cuenta. Las clases se van a cargar solas y la plata va directo a tu cuenta.</p></div>
+        <div><h3>Para gimnasios de pase libre</h3><p>Va a servir para gimnasios sin turnos. El alumno entra con un QR y en el mostrador ves si tiene la cuota al día.</p></div>
       </div>
-      <p class="note">Las pantallas son de la app real, con datos de prueba.</p>
+      <p class="note">Las pantallas son de la app real y tienen datos de prueba.</p>
     </div>
   </section>
 
   <section id="contacto">
     <div class="container">
-      <div class="contact">
+      <div class="contact dark">
         <div>
-          <h2>¿Te la mostramos?</h2>
-          <p>Nos lleva 20 minutos y puede ser en tu gimnasio o por videollamada. Contanos cómo trabajan y vemos cómo se adapta a ustedes.</p>
+          <h2>Probala con un gimnasio de ejemplo.</h2>
+          <p>Ya tiene alumnos, turnos y caja. Podés verla como la ve un alumno, un profe o el mostrador. Si preferís que te la mostremos nosotros, nos lleva 20 minutos.</p>
         </div>
         <div class="ways">
-          <a class="btn btn-wa" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Arvox%20Gym" target="_blank" rel="noopener">Pedí una demo por WhatsApp</a>
-          <a class="btn btn-mail" href="mailto:arvoxlabs@gmail.com?subject=Arvox%20Gym">arvoxlabs@gmail.com</a>
-          <span class="raw">WhatsApp: 381 652-3198</span>
+          <a class="btn btn-main" href="https://demo.arvoxlabs.com.ar/">Probar la demo</a>
+          <a class="btn btn-ghost" href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20ver%20Arvox%20Gym%20para%20mi%20gimnasio" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <span class="raw">381 652-3198</span>
         </div>
       </div>
     </div>
@@ -335,18 +466,76 @@ footer a { color: var(--muted); }
 </main>
 
 <footer>
+  <img class="mark" src="../img/isotipo-negativo.svg" alt="" width="718" height="671" aria-hidden="true">
   <div class="container">
-    <a class="brand" href="../">
-      <img src="../img/logo-horizontal-negativo.svg" alt="Arvox Labs" width="179" height="30">
-    </a>
-    <ul>
-      <li><a href="../">Arvox Labs</a></li>
-      <li><a href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener">Arvox Turnos</a></li>
-      <li><a href="../privacidad/">Privacidad</a></li>
-      <li>San Miguel de Tucumán, Argentina</li>
-      <li>© 2026 Arvox Labs</li>
-    </ul>
+    <div class="foot-top">
+      <div class="foot-about">
+        <a class="brand" href="../"><img src="../img/logo-horizontal-negativo.svg" alt="Arvox Labs" width="179" height="30"></a>
+        <p>Hacemos software simple para el día a día de los negocios. Lo hacemos en Tucumán y te atendemos nosotros.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/arvoxlabs/" target="_blank" rel="noopener" aria-label="Instagram de Arvox Labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@arvoxlabs" target="_blank" rel="noopener" aria-label="TikTok de Arvox Labs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.9-.4-4-1.2v6.3c0 3.6-3 6-6.3 5.6-2.6-.3-4.6-2.4-4.8-5-.3-3.4 2.6-6.2 6-5.7v3.3c-1.5-.4-3 .6-3.1 2.1-.1 1.4 1 2.5 2.4 2.5 1.4 0 2.4-1.1 2.4-2.5V3h3.4Z"/></svg></a>
+        </div>
+      </div>
+      <nav class="foot-col" aria-labelledby="foot-products">
+        <h2 id="foot-products">Productos</h2>
+        <a class="product-link" href="#inicio"><img src="../img/gym/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Gym</a>
+        <a class="product-link" href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener"><img src="../img/turnos/isotipo-negativo.svg" alt="" width="63" height="59">Arvox Turnos</a>
+        <a class="product-link" href="../#a-medida"><img src="../img/isotipo-negativo.svg" alt="" width="718" height="671">Software a medida</a>
+      </nav>
+      <nav class="foot-col" aria-labelledby="foot-page">
+        <h2 id="foot-page">Arvox Labs</h2>
+        <a href="../#nosotros">Nosotros</a>
+        <a href="../#como-arrancamos">Cómo arrancamos</a>
+        <a href="../#contacto">Contacto</a>
+      </nav>
+      <div class="foot-col reach">
+        <h2>Contacto</h2>
+        <a href="https://wa.me/5493816523198?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Arvox%20Gym" target="_blank" rel="noopener">WhatsApp 381 652-3198</a>
+        <a href="mailto:arvoxlabs@gmail.com">arvoxlabs@gmail.com</a>
+        <span>San Miguel de Tucumán, Argentina</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Arvox Labs</span>
+      <nav aria-label="Legales"><a href="../privacidad/">Privacidad</a></nav>
+    </div>
   </div>
 </footer>
+<script>
+// The day: the step in the middle of the screen picks the scene (on a computer) and if it is day or night
+(() => {
+  const day = document.querySelector(".day");
+  const header = document.querySelector("header.top");
+  const stage = day.querySelector(".stage");
+  const steps = [...day.querySelectorAll(".step")];
+  const scenes = steps.map((step) => {
+    const scene = step.querySelector(".scene").cloneNode(true);
+    scene.querySelectorAll("img").forEach((img) => { img.alt = ""; });
+    stage.append(scene);
+    return scene;
+  });
+  const darkAreas = [...document.querySelectorAll(".hero, .day, footer")];
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const middle = window.innerHeight / 2;
+    const boxes = steps.map((step) => step.getBoundingClientRect());
+    let current = boxes.findIndex((box) => box.bottom > middle);
+    if (current < 0) current = steps.length - 1;
+    [steps, scenes].forEach((list) => list.forEach((el, i) => el.toggleAttribute("data-on", i === current)));
+    day.classList.toggle("dark", steps[current].hasAttribute("data-night"));
+    const line = header.offsetHeight + 1;
+    header.classList.toggle("dark", darkAreas.some((area) => {
+      const box = area.getBoundingClientRect();
+      return box.top <= line && box.bottom > line && (area !== day || day.classList.contains("dark"));
+    }));
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  update();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+})();
+</script>
 </body>
 </html>
