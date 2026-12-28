@@ -200,7 +200,8 @@ html:not(.js) .rail { display: none; }
   .js .step[data-on] .copy { opacity: 1; }
 }
 
-/* What each person can do */
+/* What each person can do: its own band, a very light tint of the orange */
+#que-incluye { background: #fbe4d9; }
 .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .role { position: relative; overflow: hidden; padding: clamp(1.4rem, 3.5vw, 2.25rem); border-radius: calc(var(--radius) + 4px); background: var(--surface); box-shadow: 0 1px 2px rgb(20 20 20 / 6%); }
 .role::after { content: ""; position: absolute; right: -90px; top: -90px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgb(232 80 26 / 16%), transparent 70%); pointer-events: none; }
@@ -216,26 +217,27 @@ html:not(.js) .rail { display: none; }
 .role li p { margin-top: 0.1rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 @media (max-width: 760px) { .roles { grid-template-columns: minmax(0, 1fr); } }
 
-/* Your brand: pick a colour and the phone changes with it */
-.brand-box { --pick: #e8501a; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem; align-items: center; overflow: hidden; border-radius: calc(var(--radius) + 6px); padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.5rem, 5vw, 4rem); background: color-mix(in srgb, var(--pick) 16%, #ffffff); transition: background-color 0.4s ease; }
+/* Your brand: pick a colour and the phone, and the light behind it, change with it */
+@property --pick { syntax: "<color>"; inherits: true; initial-value: #e8501a; }
+.brand-box { --pick: #e8501a; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem; align-items: center; overflow: hidden; border-radius: calc(var(--radius) + 6px); padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.5rem, 5vw, 4rem); color: #c9c9c9; background: radial-gradient(ellipse 55% 85% at 76% 50%, color-mix(in srgb, var(--pick) 48%, transparent), transparent 75%), #111111; transition: --pick 0.4s ease; }
 .brand-box:has([value="green"]:checked) { --pick: #a6ce38; }
 .brand-box:has([value="blue"]:checked) { --pick: #2f6bff; }
 .brand-box:has([value="violet"]:checked) { --pick: #8b3fe0; }
-.brand-box h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 800; }
+.brand-box h2 { color: #ffffff; font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 800; }
 .brand-box p { margin-top: 1rem; font-size: 1.15rem; max-width: 30rem; }
 .colors { margin: 2rem 0 0; padding: 0; border: 0; }
-.colors legend { padding: 0; margin-bottom: 0.75rem; font-weight: 700; color: var(--ink-strong); }
+.colors legend { padding: 0; margin-bottom: 0.75rem; font-weight: 700; color: #ffffff; }
 .colors .row { display: flex; gap: 0.75rem; }
 .colors label { position: relative; width: 52px; height: 52px; border-radius: 50%; background: var(--c); cursor: pointer; }
-.colors label:has(:checked) { box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--ink-strong); }
-.colors label:has(:focus-visible) { outline: 3px solid var(--ink-strong); outline-offset: 8px; }
+.colors label:has(:checked) { box-shadow: 0 0 0 3px #111111, 0 0 0 6px #ffffff; }
+.colors label:has(:focus-visible) { outline: 3px solid #ffffff; outline-offset: 8px; }
 .colors input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .brand-phone { justify-self: center; width: min(100%, 290px); }
-.brand-phone .phone { position: relative; border-radius: 40px; padding: 9px; }
+.brand-phone .phone { position: relative; border-radius: 40px; padding: 9px; box-shadow: 0 0 0 1px rgb(255 255 255 / 22%), 0 30px 60px rgb(0 0 0 / 45%); }
 .brand-phone .phone img { border-radius: 32px; }
 .brand-phone .phone img + img { position: absolute; left: 9px; top: 9px; width: calc(100% - 18px); opacity: 0; transition: opacity 0.35s ease; }
 .brand-box:has([value="green"]:checked) .is-green, .brand-box:has([value="blue"]:checked) .is-blue, .brand-box:has([value="violet"]:checked) .is-violet { opacity: 1 !important; }
-@media (max-width: 760px) { .brand-box { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; } .brand-phone { width: min(82%, 270px); } }
+@media (max-width: 760px) { .brand-box { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; background: radial-gradient(ellipse 95% 50% at 50% 72%, color-mix(in srgb, var(--pick) 48%, transparent), transparent 75%), #111111; } .brand-phone { width: min(82%, 270px); } }
 
 /* How we start: the same steps as on Arvox Labs' home page, joined by a line that draws itself */
 .start { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
@@ -298,7 +300,8 @@ html:not(.js) .rail { display: none; }
 @media (max-width: 760px) { .next { grid-template-columns: minmax(0, 1fr); } }
 
 /* Contact */
-#marca, #arrancar, #contacto { padding-top: 0; scroll-margin-top: 6rem; }
+#arrancar, #contacto { padding-top: 0; }
+#marca, #arrancar, #contacto { scroll-margin-top: 6rem; }
 /* The same closing card as on Arvox Turnos' page, in the gym's orange */
 .contact { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 2rem 3rem; align-items: center; padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: 28px; color: #ffffff; background: radial-gradient(circle, rgb(255 255 255 / 12%) 1px, transparent 1.5px) 0 0 / 18px 18px, linear-gradient(150deg, #cc4413, #7f270a); box-shadow: 0 30px 60px rgb(201 68 21 / 25%); }
 .contact::before { content: ""; position: absolute; top: -40%; right: -10%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 255 255 / 16%), transparent 65%); pointer-events: none; }
