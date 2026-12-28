@@ -192,6 +192,12 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 4.5rem; }
 .band-turnos .product-bar .bar { background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
 .band-turnos .product-bar .mini { background: var(--turnos); color: #ffffff; }
 .band-turnos .product-bar .mini:hover { background: #2a40c9; }
+/* «Conocer»: the outlined button next to «Probar la demo» */
+.product-bar .who { margin-right: auto; }
+.band-gym .product-bar .mini-line, .band-gym .product-bar .mini-line:hover { background: none; color: #ffffff; border: 1px solid rgb(255 255 255 / 45%); }
+.band-turnos .product-bar .mini-line, .band-turnos .product-bar .mini-line:hover { background: none; color: var(--turnos-card); border: 1px solid var(--turnos-card); }
+.band-gym .product-bar .mini-line:hover { border-color: #ffffff; }
+.band-turnos .product-bar .mini-line:hover { background: #ffffff; }
 
 .band-gym { background: var(--gym); color: #e9e9e9; }
 .band-turnos { background: linear-gradient(180deg, var(--bg), #e9ecfb 18%, #e9ecfb 82%, var(--bg)); }
@@ -558,7 +564,8 @@ footer nav a.product-link { display: inline-flex; }
       <div class="product-bar">
         <div class="bar">
           <div class="container">
-            <span class="who"><img src="img/gym/logo-horizontal-negativo.svg" alt="Arvox Gym" width="170" height="30"></span>
+            <a class="who" href="gym/"><picture><source media="(max-width: 560px)" srcset="img/gym/isotipo-negativo.svg" width="63" height="59"><img src="img/gym/logo-horizontal-negativo.svg" alt="Conocer Arvox Gym" width="170" height="30"></picture></a>
+            <a class="mini mini-line" href="gym/">Conocer</a>
             <a class="mini" href="https://demo.arvoxlabs.com.ar/" target="_blank" rel="noopener">Probar la demo</a>
           </div>
         </div>
@@ -631,6 +638,7 @@ footer nav a.product-link { display: inline-flex; }
           </div>
         <div class="product-cta">
           <a class="btn btn-solid" href="https://demo.arvoxlabs.com.ar/" target="_blank" rel="noopener">Probar la demo</a>
+          <a class="btn btn-outline" href="gym/">Conocer Arvox Gym</a>
         </div>
         <p class="shots-note">Las pantallas son de la app real, con datos de prueba.</p>
       </div>
@@ -640,7 +648,8 @@ footer nav a.product-link { display: inline-flex; }
       <div class="product-bar">
         <div class="bar">
           <div class="container">
-            <span class="who"><img src="img/turnos/logo-horizontal.svg" alt="Arvox Turnos" width="212" height="30"></span>
+            <a class="who" href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener"><picture><source media="(max-width: 560px)" srcset="img/turnos/isotipo.svg" width="63" height="59"><img src="img/turnos/logo-horizontal.svg" alt="Conocer Arvox Turnos" width="212" height="30"></picture></a>
+            <a class="mini mini-line" href="https://turnos.arvoxlabs.com.ar" target="_blank" rel="noopener">Conocer</a>
             <a class="mini" href="https://turnos.arvoxlabs.com.ar/demo" target="_blank" rel="noopener">Probar la demo</a>
           </div>
         </div>
