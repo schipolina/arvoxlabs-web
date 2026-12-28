@@ -140,7 +140,10 @@ section { padding-block: clamp(4rem, 9vw, 7rem); scroll-margin-top: 4rem; }
 @keyframes hero-in { from { opacity: 0; transform: translateY(30px); } }
 @keyframes float { 50% { transform: translateY(-10px); } }
 @media (max-width: 860px) {
-  .hero .container { grid-template-columns: minmax(0, 1fr); }
+  /* The screens come first, then the title and the buttons */
+  .hero .container { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 2.25rem; }
+  .hero-visual { order: -1; }
+  .hero h1 { font-size: clamp(2.2rem, 10.8vw, 3.8rem); }
   .hero-visual .laptop { width: 112%; margin-left: 6%; }
   .hero-visual .phone { left: 0; }
   .chip-float { font-size: 0.8rem; }
@@ -253,9 +256,11 @@ html:not(.js) .rail { display: none; }
 .js .start[data-in] .dot, .js .start[data-in] .start-card { opacity: 1; scale: 1; translate: 0 0; }
 @media (max-width: 760px) {
   .start { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .start-line { left: 26.5px; right: auto; top: 30px; bottom: 80px; width: 3px; height: auto; }
-  .start-line::after { background: linear-gradient(180deg, #ffb08f, var(--gym-accent)); transform-origin: top; }
-  .js .start-line::after { transform: scaleY(0); }
+  /* Each step draws the line down to the next one, so it ends at the last number */
+  .start-line { display: none; }
+  .start-step:not(:last-child)::before { content: ""; position: absolute; left: 26.5px; top: 60px; bottom: calc(-1.5rem + 4px); width: 3px; border-radius: 3px; background: linear-gradient(180deg, #ffb08f, var(--gym-accent)); transform-origin: top; }
+  .js .start-step::before { transform: scaleY(0); transition: transform 0.5s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--wait) + 0.3s); }
+  .js .start[data-in] .start-step::before { transform: none; }
   .start-step { flex-direction: row; align-items: flex-start; gap: 1rem; }
   .start-step .dot { width: 56px; height: 56px; font-size: 1.3rem; }
 }
