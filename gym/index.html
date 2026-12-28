@@ -200,10 +200,46 @@ html:not(.js) .rail { display: none; }
   .js .step[data-on] .copy { opacity: 1; }
 }
 
-/* What each person can do: its own band, a very light tint of the orange */
-#que-incluye { background: #fbe4d9; }
+/* What each person can do: after the night of the section before, the sun comes up. The orange
+   starts at the top right and fades into the grey of the next section */
+#que-incluye { position: relative; isolation: isolate; overflow: hidden; background:
+  radial-gradient(ellipse var(--sun, 54rem 40rem at min(50% + 344px, 100% - 236px) 11rem), rgb(255 122 71 / 62%), rgb(255 150 105 / 30%) 45%, transparent 72%),
+  radial-gradient(ellipse 46rem 44rem at -6% 46%, rgb(255 163 122 / 42%), transparent 70%),
+  radial-gradient(ellipse 40rem 34rem at 106% 74%, rgb(255 190 140 / 45%), transparent 70%),
+  linear-gradient(#fce3d7, #f8e8e0 62%, var(--bg)); }
+#que-incluye::before, #que-incluye::after { content: ""; position: absolute; z-index: -1; width: 24rem; height: 24rem; background: radial-gradient(circle, rgb(201 68 21 / 38%) 1.2px, transparent 1.7px) 0 0 / 20px 20px; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); pointer-events: none; }
+#que-incluye::before { left: -8rem; top: 38%; }
+#que-incluye::after { right: -7rem; bottom: 4rem; }
+#que-incluye .container { position: relative; }
+#que-incluye .section-head p { color: #575757; }
+/* The same app for everybody: its icon, the four of them around it and rings like the plates of a barbell */
+.same-app { position: absolute; right: 20px; top: -4.6rem; width: 27rem; height: 17rem; }
+.same-app .rings { position: absolute; z-index: -1; left: 50%; top: 50%; width: 68rem; height: 68rem; max-width: none; translate: -50% -50%; fill: none; stroke: #c94415; pointer-events: none; }
+.same-app .app { position: absolute; left: 50%; top: 50%; width: 5.25rem; height: 5.25rem; translate: -50% -50%; border-radius: 24%; box-shadow: 0 18px 36px rgb(127 39 10 / 34%); }
+.same-app .person { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.95rem 0.4rem 0.4rem; border-radius: 999px; background: #ffffff; color: var(--ink-strong); font-size: 0.98rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 24px rgb(127 39 10 / 18%); transition: background-color 0.2s, color 0.2s; }
+.same-app .person:is(:hover, :focus-visible) { background: #b83c10; color: #ffffff; animation-play-state: paused; }
+.same-app .person > span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; color: #ffffff; background: linear-gradient(150deg, #f5713f, #cc4413); font-size: 0.85rem; }
+.same-app .person:nth-of-type(1) { left: 0.75rem; top: 2.4rem; }
+.same-app .person:nth-of-type(2) { right: 0; top: 1.4rem; }
+.same-app .person:nth-of-type(3) { left: 2.25rem; bottom: 1.5rem; }
+.same-app .person:nth-of-type(4) { right: 2.25rem; bottom: 2.6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .same-app .person { animation: float 6s ease-in-out infinite; }
+  .same-app .person:nth-of-type(2) { animation-delay: -1.5s; }
+  .same-app .person:nth-of-type(3) { animation-delay: -3s; }
+  .same-app .person:nth-of-type(4) { animation-delay: -4.5s; }
+}
+/* No room beside the title: only the light and the rings */
+@media (max-width: 1080px) { #que-incluye { --sun: 34rem 30rem at calc(100% - 40px) 6rem; } .same-app { right: -11rem; top: -7rem; } .same-app .person, .same-app .app { display: none; } }
+@media (max-width: 760px) { #que-incluye { background:
+  radial-gradient(ellipse 26rem 24rem at 100% 0, rgb(255 122 71 / 58%), transparent 72%),
+  radial-gradient(ellipse 24rem 40rem at -10% 45%, rgb(255 163 122 / 40%), transparent 70%),
+  linear-gradient(#fce3d7, #f8e8e0 62%, var(--bg)); } }
 .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .role { position: relative; overflow: hidden; padding: clamp(1.4rem, 3.5vw, 2.25rem); border-radius: calc(var(--radius) + 4px); background: var(--surface); box-shadow: 0 1px 2px rgb(20 20 20 / 6%); }
+/* Its name in the drawing lights the card up, and takes you to it */
+.role { scroll-margin-top: 6rem; }
+.roles .role[data-lit][data-lit] { box-shadow: 0 0 0 3px var(--gym-accent), 0 18px 40px rgb(127 39 10 / 20%); }
 .role::after { content: ""; position: absolute; right: -90px; top: -90px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgb(232 80 26 / 16%), transparent 70%); pointer-events: none; }
 .role header { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .role .badge { display: grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(150deg, #f4703d, #cf4412); color: #ffffff; font-size: 1.35rem; box-shadow: 0 10px 22px rgb(232 80 26 / 28%); }
@@ -523,8 +559,16 @@ footer a:hover { color: #ff8a5c; text-decoration: underline; }
         <h2>Cada uno entra y ve lo suyo.</h2>
         <p>Es la misma app para todos. Esto es lo demás que puede hacer cada uno.</p>
       </div>
+      <nav class="same-app" aria-label="Quiénes usan la app">
+        <svg class="rings" aria-hidden="true" viewBox="0 0 1088 1088"><circle cx="544" cy="544" r="74" stroke-width="1.5" opacity="0.5"/><circle cx="544" cy="544" r="128" stroke-width="1.5" opacity="0.42"/><circle cx="544" cy="544" r="196" stroke-width="1.5" opacity="0.34"/><circle cx="544" cy="544" r="204" stroke-width="1.5" opacity="0.34"/><circle cx="544" cy="544" r="286" stroke-width="1.5" opacity="0.24"/><circle cx="544" cy="544" r="390" stroke-width="1.5" opacity="0.16"/><circle cx="544" cy="544" r="400" stroke-width="1.5" opacity="0.16"/><circle cx="544" cy="544" r="520" stroke-width="1.5" opacity="0.09"/></svg>
+        <img class="app" src="../img/gym/icono-app.svg" alt="" width="84" height="84">
+        <a class="person" href="#alumnos"><span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-user"/></svg></span>Alumnos</a>
+        <a class="person" href="#mostrador"><span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-store"/></svg></span>Mostrador</a>
+        <a class="person" href="#profes"><span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-dumbbell"/></svg></span>Profes</a>
+        <a class="person" href="#vos"><span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-briefcase"/></svg></span>Vos</a>
+      </nav>
       <div class="roles">
-        <article class="role reveal">
+        <article id="alumnos" class="role reveal">
           <header><span class="badge"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-user"/></svg></span><div><h3>Alumnos</h3><p>Usan la app en su celular</p></div></header>
           <ul>
             <li><span class="icon"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-ticket"/></svg></span><div><b>Su plan</b><p>Ven cuántas clases les quedan y cuándo vence.</p></div></li>
@@ -533,7 +577,7 @@ footer a:hover { color: #ff8a5c; text-decoration: underline; }
             <li><span class="icon"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-bell"/></svg></span><div><b>Avisos al celular</b><p>Les avisa si se cancela su turno y cuando se vence su plan.</p></div></li>
           </ul>
         </article>
-        <article class="role reveal" style="--wait: 0.12s">
+        <article id="mostrador" class="role reveal" style="--wait: 0.12s">
           <header><span class="badge"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-store"/></svg></span><div><h3>Mostrador</h3><p>Trabaja en la compu o en el celular</p></div></header>
           <ul>
             <li><span class="icon"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-receipt"/></svg></span><div><b>Transferencias</b><p>Si la app no puede confirmar una sola, el mostrador mira el comprobante y la valida o la rechaza.</p></div></li>
@@ -542,7 +586,7 @@ footer a:hover { color: #ff8a5c; text-decoration: underline; }
             <li><span class="icon"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-userPlus"/></svg></span><div><b>Alumnos</b><p>Dan de alta alumnos y pueden reservar o cancelar un turno por ellos.</p></div></li>
           </ul>
         </article>
-        <article class="role reveal">
+        <article id="profes" class="role reveal">
           <header><span class="badge"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><div><h3>Profes</h3><p>Planifican y siguen a cada alumno</p></div></header>
           <ul>
             <li><span class="icon"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-clipboard"/></svg></span><div><b>Rutinas modelo</b><p>Juntan rutinas que ya tienen armadas y no empiezan de cero.</p></div></li>
@@ -551,7 +595,7 @@ footer a:hover { color: #ff8a5c; text-decoration: underline; }
             <li><span class="icon"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-clock"/></svg></span><div><b>Sus horas</b><p>Ven las horas que tienen cargadas en el mes.</p></div></li>
           </ul>
         </article>
-        <article class="role reveal" style="--wait: 0.12s">
+        <article id="vos" class="role reveal" style="--wait: 0.12s">
           <header><span class="badge"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-briefcase"/></svg></span><div><h3>Vos</h3><p>Ves todo el gimnasio</p></div></header>
           <ul>
             <li><span class="icon"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-checkCircle"/></svg></span><div><b>Lo que hay para hacer hoy</b><p>Apenas entrás ves las planificaciones para renovar, los gastos que vencen y las cajas sin cerrar.</p></div></li>
@@ -699,6 +743,30 @@ footer a:hover { color: #ff8a5c; text-decoration: underline; }
     observer.unobserve(entry.target);
   }), { threshold: 0.15 });
   document.querySelectorAll(".reveal, .start").forEach((el) => observer.observe(el));
+})();
+
+// Who uses the app: each name lights up its card, and a click stays lit for a moment
+(() => {
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".same-app .person").forEach((link) => {
+    const card = document.querySelector(link.hash);
+    let timer = 0;
+    const lit = (on) => { clearTimeout(timer); timer = 0; card.toggleAttribute("data-lit", on); };
+    const enter = () => { if (!timer) lit(true); };
+    const leave = () => { if (!timer) lit(false); };
+    link.addEventListener("pointerenter", enter);
+    link.addEventListener("focus", enter);
+    link.addEventListener("pointerleave", leave);
+    link.addEventListener("blur", leave);
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      card.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "center" });
+      card.tabIndex = -1;
+      card.focus({ preventScroll: true });
+      lit(true);
+      timer = setTimeout(() => lit(false), 2600);
+    });
+  });
 })();
 
 // Copies the email and says so
