@@ -1,10 +1,10 @@
 # Página de Arvox Labs — instrucciones para Claude Code
 
-Sitio estático de `arvoxlabs.com.ar` (Arvox Turnos y Arvox Gym), sin dependencias ni compilación: qué hay en cada archivo, en `README.md`. Manual de marca en `marca/index.html` (`arvoxlabs.com.ar/marca`). Dos desarrolladores: Santiago (decide, revisa los pull requests y publica) y su hermano Luciano. Respondé en español; los nombres de clases y los comentarios del código, en inglés.
+Sitio estático de `arvoxlabs.com.ar` (Arvox Turnos y Arvox Gym), sin dependencias ni compilación: qué hay en cada archivo, en `README.md`. Manual de marca en `marca/index.html` (`arvoxlabs.com.ar/marca`). Dos desarrolladores: Santiago (decide, revisa los pull requests que cambian el contenido y publica) y su hermano Luciano, que se encarga de la parte visual. Respondé en español; los nombres de clases y los comentarios del código, en inglés.
 
 ## Reglas
 
-- **Cada push a `main` se publica en `arvoxlabs.com.ar`.** Los cambios se hacen en una rama (`git switch -c nombre-del-cambio`) y entran a `main` con un pull request que revisa Santiago; nadie commitea directo en `main`. El merge lo hace Santiago.
+- **Cada push a `main` se publica en `arvoxlabs.com.ar`.** Los cambios se hacen en una rama (`git switch -c nombre-del-cambio`) y entran a `main` con un pull request; nadie commitea directo en `main`. Quién lo mergea (decidido el 28/12/2026): si el cambio es solo visual (estilos, diseño, imágenes, acomodar lo que ya está), lo puede mergear Luciano sin esperar a Santiago. Si cambia lo que dice la página (textos nuevos, precios, lo que se promete, datos de contacto o legales), lo revisa y lo mergea Santiago. Ante la duda, lo revisa Santiago.
 - Cada desarrollador hace el push de su propia rama. Claude prepara y commitea en la rama; no hace push salvo que se lo pidan.
 - Antes de cambiar algo visual: capturas en tamaño de celular (y de computadora si cambia el diseño), para que Santiago elija. Van también en el PR.
 - Marca y tono según el manual (`marca/index.html`). El tono está resumido en «Tono de los textos», más abajo. Nada sobre un cliente (nombre, logo, frase) sin su permiso.
